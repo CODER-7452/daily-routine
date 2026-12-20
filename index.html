@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Daily Routine — Become Unrecognizable</title>
+<meta name="theme-color" content="#0b0e1c">
+<link rel="icon" href="icon.ico">
+<style>
+:root{
+  --bg:#070a14;
+  --card:rgba(255,255,255,0.045);
+  --card-brd:rgba(255,255,255,0.09);
+  --text:#eef1ff;
+  --muted:#9aa3c0;
+  --violet:#8b5cf6;
+  --pink:#ec4899;
+  --orange:#ff9f43;
+  --cyan:#22d3ee;
+  --green:#22c55e;
+  --red:#ef4444;
+  --yellow:#fbbf24;
+  --blue:#3b82f6;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 10% -10%,#1b1140 0%,transparent 55%),
+             radial-gradient(1000px 600px at 110% 10%,#0f2a3a 0%,transparent 50%),
+             radial-gradient(900px 700px at 50% 120%,#2a1033 0%,transparent 55%),
+             var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;}
+.wrap{max-width:none;width:100%;margin:0 auto;padding:16px clamp(16px,3vw,48px) 100px;position:relative;z-index:1;box-sizing:border-box;}
+@media(min-width:1400px){.hero h1{font-size:4rem}.ringbox{flex:0 1 580px!important}.diawrap{width:min(470px,88vw)!important;height:min(470px,88vw)!important}.flipcard.mech,.flipcard.mech.sec{min-width:155px}.flipcard.mech .num,.flipcard.mech.sec .num{font-size:5rem}.task{font-size:1.05rem;padding:12px 14px}.task .meta .name{font-size:1.1rem}body{font-size:17px}}
+
+/* ---------- HERO ---------- */
+.hero{text-align:center;padding:20px 6px 6px;position:relative;}
+.hero h1{
+  font-size:clamp(1.6rem,5vw,3rem);
+  font-weight:900;letter-spacing:-1px;line-height:1.05;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899,#ff9f43,#22d3ee,#22c55e);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradShift 6s linear infinite;
+}
+@keyframes gradShift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.hero .sub{margin-top:8px;color:var(--muted);font-size:clamp(.8rem,2.4vw,1rem);font-weight:600;letter-spacing:.3px;}
+.hero .sub b{color:var(--cyan);}
+.headline-line{margin-top:8px;font-size:.85rem;color:var(--yellow);font-weight:800;letter-spacing:.2px;min-height:20px;text-align:center;}
+
+/* ---------- BADGES ---------- */
+.edit-badge{display:inline-block;background:linear-gradient(90deg,#ec4899,#ff9f43);color:#fff;font-weight:900;padding:4px 12px;border-radius:999px;font-size:.75rem;letter-spacing:.6px;box-shadow:0 0 14px rgba(236,72,153,.5);animation:editPulse 1.5s infinite;}
+.lock-badge{display:inline-block;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;font-weight:900;padding:5px 12px;border-radius:999px;font-size:.8rem;letter-spacing:.6px;box-shadow:0 0 16px rgba(239,68,68,.6);}
+@keyframes editPulse{0%,100%{box-shadow:0 0 0 0 rgba(236,72,153,.4)}50%{box-shadow:0 0 0 10px rgba(236,72,153,0)}}
+.strict-msg{color:var(--red);font-weight:800;text-align:center;margin-top:8px;font-size:.85rem;letter-spacing:.3px;}
+
+/* ---------- DATE / MOTIVATION ---------- */
+.dateline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:12px 0 4px;}
+.chip{background:var(--card);border:1px solid var(--card-brd);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;display:inline-flex;gap:7px;align-items:center;}
+.chip b{color:var(--yellow);}
+.lock-badge-inline{background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;font-weight:900;padding:4px 12px;border-radius:999px;font-size:.75rem;letter-spacing:.5px;margin-left:6px;}
+.countdown-chip{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.45);border-radius:999px;padding:6px 14px;color:#ffb8b8;font-weight:800;font-size:.8rem;}
+.motiv{text-align:center;margin-top:12px;font-size:clamp(.9rem,2.7vw,1.05rem);color:var(--muted);min-height:24px;font-weight:600;}
+.motiv b{color:var(--green);}
+
+/* ---------- DISCIPLINE BAR ---------- */
+.discipline{text-align:center;padding:6px 4px;}
+.discipline .label{font-size:.92rem;font-weight:800;color:var(--muted);letter-spacing:.4px;}
+.discipline .label b{color:var(--text);}
+.discipline .pct{font-size:clamp(2.2rem,7vw,3rem);font-weight:900;margin:6px 0 2px;
+  background:linear-gradient(90deg,#22d3ee,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.bar{height:16px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden;margin:12px 0 10px;border:1px solid rgba(255,255,255,.06);}
+.bar .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ec4899,#ff9f43,#22d3ee,#22c55e);background-size:300% 100%;animation:gradShift 4s linear infinite;transition:width 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(139,92,246,.6);}
+.disc-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;}
+.disc-stats .s{background:rgba(255,255,255,.05);border:1px solid var(--card-brd);border-radius:12px;padding:8px 14px;font-size:.82rem;color:var(--muted);font-weight:700;}
+.disc-stats .s b{display:block;font-size:1.05rem;color:var(--text);margin-top:2px;}
+.disc-stats .s.green b{color:var(--green);} .disc-stats .s.orange b{color:var(--orange);}
+
+/* ---------- ROUTINE ---------- */
+.progressrow{display:flex;flex-direction:column;gap:20px;align-items:center;}
+.rectbar{display:flex;gap:3px;height:34px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:3px;}
+.rectbar>div{border-radius:7px;transition:all .4s;min-width:6px;}
+.flipclock{display:flex;gap:8px;justify-content:center;align-items:center;margin:16px 0 4px;flex-wrap:nowrap;}
+.flipcard.mech{flex:1 1 0;}
+.flipcard{background:linear-gradient(180deg,#1e1745 49%,#120d2e 50%);border:1px solid rgba(236,72,153,.55);
+  border-radius:14px;min-width:74px;padding:10px 6px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 16px rgba(236,72,153,.25);
+  position:relative;overflow:hidden;}
+.flipcard:after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.65);}
+.flipcard .num{font-size:2.1rem;font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums;}
+.flipcard .lbl{font-size:.62rem;font-weight:900;letter-spacing:1.5px;color:#f9a8d4;margin-top:5px;}
+.flipcard.mech{background:linear-gradient(180deg,#2a2a2a 49%,#0a0a0a 50%);border:2px solid #000;border-radius:18px;
+  min-width:122px;padding:22px 8px;box-shadow:0 14px 30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18);}
+.flipcard.mech .num{font-size:4rem;font-weight:800;letter-spacing:2px;}
+.flipcard.mech.sec{min-width:122px;}
+.flipcard.mech.sec .num{font-size:4rem;color:#fff;}
+.mech-ap{position:absolute;left:12px;bottom:10px;font-size:.85rem;font-weight:900;color:#fff;}
+.flipcolon{font-size:1.8rem;font-weight:900;color:#ec4899;animation:flamePulse 1s infinite;}
+@keyframes flipTick{0%{transform:rotateX(70deg);opacity:.3}100%{transform:rotateX(0);opacity:1}}
+.flipcard.tick .num{animation:flipTick .35s ease;}
+.ticker{overflow:hidden;border-radius:999px;border:1px solid rgba(34,211,238,.45);
+  background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(236,72,153,.2),rgba(34,211,238,.25));margin-top:12px;padding:8px 0;}
+.ticker-inner{display:inline-block;white-space:nowrap;font-weight:900;font-size:.88rem;animation:tickerMove 22s linear infinite;padding-left:100%;}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(min-width:760px){.progressrow{flex-direction:row;align-items:flex-start;}}
+.ringbox{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;}
+.ringwrap{position:relative;width:min(210px,64vw);aspect-ratio:1;}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+.ringwrap .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ringwrap .center .num{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:900;}
+.ringwrap .center .sub{font-size:.78rem;color:var(--muted);font-weight:700;text-align:center;padding:0 8px;}
+.ringcount{font-weight:800;font-size:.92rem;color:var(--muted);}
+.ringcount b{color:var(--cyan);}
+
+.tasks{flex:1;width:100%;}
+.task{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.045);border:1px solid var(--card-brd);border-radius:12px;padding:8px 11px;margin-bottom:7px;font-size:.92rem;transition:transform .15s,opacity .3s,background .3s;position:relative;overflow:hidden;}
+.task:hover{transform:translateY(-2px);}
+.task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc,#8b5cf6);}
+.task.late{border-color:var(--red);box-shadow:0 0 14px rgba(239,68,68,.25);animation:pulseLate .8s infinite alternate;}
+.task.late::before{background:var(--red);}
+.task .ic{font-size:1.4rem;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:color-mix(in srgb,var(--tc,#8b5cf6) 18%,transparent);flex:0 0 auto;}
+.task .meta{flex:1;min-width:0;}
+.task .meta .name{font-weight:700;font-size:.98rem;}
+.task .meta .time{font-size:.76rem;color:var(--muted);font-weight:600;margin-top:2px;}
+.task .meta .late-badge{font-size:.68rem;font-weight:900;color:var(--red);margin-top:2px;display:inline-block;animation:popLate .2s;}
+@keyframes pulseLate{0%{box-shadow:0 0 0 0 rgba(239,68,68,.3)}100%{box-shadow:0 0 12px rgba(239,68,68,.5)}}
+@keyframes popLate{0%{transform:scale(.8)}100%{transform:scale(1.15)}}
+.check{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.35);flex:0 0 auto;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;background:transparent;}
+.check svg{width:16px;height:16px;stroke:transparent;transition:stroke .25s;}
+.task.done{background:color-mix(in srgb,var(--tc,#22c55e) 14%,rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--tc,#22c55e) 50%,transparent);}
+.task.done .name{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--tc,#22c55e) 60%,transparent);}
+.task.done .check{border-color:var(--tc,#22c55e);background:color-mix(in srgb,var(--tc,#22c55e) 85%,#000);animation:pop .3s;}
+.task.done .check svg{stroke:#fff;}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.task .ed{opacity:0;transition:opacity .2s;display:flex;gap:6px;flex:0 0 auto;}
+.task.editing .ed{opacity:1;}
+.edit-mode .task .ed{opacity:1;}
+.iconbtn{background:rgba(255,255,255,.08);border:1px solid var(--card-brd);color:var(--muted);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:.85rem;transition:.2s;display:inline-flex;align-items:center;justify-content:center;}
+.iconbtn:hover{color:#fff;background:rgba(255,255,255,.15);}
+.iconbtn.del:hover{color:#fff;background:var(--red);}
+.iconbtn.edit:hover{color:#fff;background:linear-gradient(90deg,#ec4899,#ff9f43);}
+
+/* Locked state for tasks */
+.task.locked{opacity:.75;border-style:dashed;}
+.task.locked .check{cursor:not-allowed;opacity:.6;}
+
+/* ---------- FORMS ---------- */
+.grid2{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr;}}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.inp{background:rgba(255,255,255,.05);border:1px solid var(--card-brd);border-radius:12px;padding:12px 14px;color:var(--text);font-size:1rem;font-weight:600;outline:none;transition:.2s;width:100%;}
+.inp:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.15);}
+.inp::placeholder{color:#5b647f;font-weight:500;}
+select.inp{color-scheme:dark;cursor:pointer;font-weight:800;color:#fff;
+  background:linear-gradient(90deg,rgba(139,92,246,.35),rgba(236,72,153,.3),rgba(34,211,238,.3));
+  border:2px solid rgba(236,72,153,.65);box-shadow:0 0 14px rgba(236,72,153,.35);}
+select.inp:hover{border-color:#22d3ee;box-shadow:0 0 18px rgba(34,211,238,.5);}
+select.inp:focus{border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.35),0 0 20px rgba(251,191,36,.45);}
+select.inp option{background:#171030;color:#fff;font-weight:700;padding:10px;}
+select.inp option:checked{background:#ec4899;color:#fff;}
+input[type="color"]{-webkit-appearance:none;border:none;width:100%;height:46px;border-radius:12px;cursor:pointer;background:none;}
+input[type="color"]::-webkit-color-swatch-wrapper{padding:0;}
+input[type="color"]::-webkit-color-swatch{border:none;border-radius:10px;}
+.btn{background:linear-gradient(90deg,#8b5cf6,#ec4899);border:none;color:#fff;font-weight:800;padding:13px 18px;border-radius:13px;cursor:pointer;font-size:.98rem;transition:.2s;letter-spacing:.3px;box-shadow:0 8px 24px rgba(139,92,246,.35);}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(236,72,153,.4);}
+.btn:active{transform:translateY(0);}
+.btn.ghost{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid var(--card-brd);}
+.btn.green{background:linear-gradient(90deg,#16a34a,#22c55e);box-shadow:0 8px 24px rgba(34,197,94,.3);}
+.btn.red{background:linear-gradient(90deg,#dc2626,#ef4444);box-shadow:0 8px 24px rgba(239,68,68,.3);}
+.btn.sm{padding:8px 13px;font-size:.82rem;border-radius:10px;}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;}
+
+/* ---------- MONEY ---------- */
+.moneysum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0;}
+.ms{background:rgba(255,255,255,.05);border:1px solid var(--card-brd);border-radius:14px;padding:14px;text-align:center;}
+.ms .l{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.ms .v{font-size:1.35rem;font-weight:900;margin-top:5px;}
+.ms.green .v{color:var(--green);} .ms.red .v{color:var(--red);} .ms.cyan .v{color:var(--cyan);} .ms.orange .v{color:var(--orange);}
+
+.entries{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.entry{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--card-brd);border-radius:11px;padding:10px 12px;font-size:.88rem;animation:slideIn .3s;}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.entry .e{color:var(--green);font-weight:800;} .entry .s{color:var(--red);font-weight:800;}
+.entry .n{color:var(--muted);flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.entry .net{font-weight:800;}
+.entry .net.pos{color:var(--green);} .entry .net.neg{color:var(--red);}
+.entry .del{margin-left:auto;}
+.locked .entry .del{pointer-events:none;opacity:.5;}
+
+/* ---------- CHART ---------- */
+.chart{display:flex;align-items:flex-end;gap:4px;height:180px;padding-top:10px;overflow-x:auto;padding-bottom:6px;}
+.chart .col{flex:1 0 18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:20px;position:relative;cursor:pointer;}
+.chart .bars{display:flex;flex-direction:column-reverse;gap:2px;width:100%;height:100%;justify-content:flex-end;}
+.chart .b{width:100%;border-radius:5px 5px 0 0;transition:height .8s cubic-bezier(.2,.8,.2,1);min-height:2px;}
+.chart .b.e{background:linear-gradient(180deg,#22c55e,#16a34a);}
+.chart .b.s{background:linear-gradient(180deg,#ef4444,#b91c1c);}
+.chart .x{font-size:.62rem;color:var(--muted);font-weight:700;margin-top:5px;white-space:nowrap;}
+.chart .col.today .x{color:var(--cyan);}
+.chart .col.today{background:rgba(34,211,238,.08);border-radius:8px;}
+.chart .tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#11162b;border:1px solid var(--card-brd);border-radius:8px;padding:6px 9px;font-size:.68rem;font-weight:700;white-space:nowrap;z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.4);display:none;}
+.chart .col:hover .tip,.chart .col.tap .tip{display:block;}
+.chart .col .tip b{color:var(--green);} .chart .col .tip i{color:var(--red);font-style:normal;}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.78rem;color:var(--muted);font-weight:700;align-items:center;}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px;}
+.chart-legend .sw{width:12px;height:12px;border-radius:4px;display:inline-block;}
+
+/* ---------- CALENDAR ---------- */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;}
+.cal .dow{text-align:center;font-size:.68rem;font-weight:800;color:var(--muted);text-transform:uppercase;padding-bottom:4px;}
+.cal .d{background:rgba(255,255,255,.04);border:1px solid var(--card-brd);border-radius:11px;padding:7px 4px;text-align:center;cursor:pointer;transition:.2s;position:relative;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+.cal .d:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);}
+.cal .d.empty{background:transparent;border:none;cursor:default;}
+.cal .d.empty:hover{transform:none;}
+.cal .d.today{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 16px rgba(34,211,238,.35);}
+.cal .d .dt{font-weight:800;font-size:.92rem;}
+.cal .d .dc{font-size:.6rem;color:var(--muted);font-weight:700;}
+.cal .d .dm{font-size:.62rem;font-weight:800;}
+.cal .d .dm.pos{color:var(--green);} .cal .d .dm.neg{color:var(--red);}
+.cal .d .st{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.cal .d .st.g{background:var(--green);box-shadow:0 0 8px var(--green);} .cal .d .st.y{background:var(--yellow);box-shadow:0 0 8px var(--yellow);} .cal .d .st.r{background:var(--red);box-shadow:0 0 8px var(--red);} .cal .d .st.n{background:#3a3f5c;}
+.cal .d.locked{opacity:.75;border-style:dashed;background:rgba(255,255,255,.02);cursor:pointer;}
+
+/* ---------- MONTH CHART ---------- */
+.mchart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:16px;}
+.mchart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0;}
+.mchart .bars{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;}
+.mchart .b{width:60%;max-width:44px;border-radius:8px 8px 0 0;transition:height .8s cubic-bezier(.2,.8,.2,1);min-height:3px;position:relative;}
+.mchart .b.pos{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 0 14px rgba(34,197,94,.4);}
+.mchart .b.neg{background:linear-gradient(180deg,#ef4444,#991b1b);box-shadow:0 0 14px rgba(239,68,68,.4);}
+.mchart .x{font-size:.64rem;color:var(--muted);font-weight:800;white-space:nowrap;}
+.mchart .v{font-size:.62rem;font-weight:800;}
+.mchart .v.pos{color:var(--green);} .mchart .v.neg{color:var(--red);}
+.zero{color:#5b647f;}
+
+/* ---------- MODAL ---------- */
+#modal{position:fixed;inset:0;background:rgba(3,5,12,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:18px;}
+#modal.open{display:flex;animation:fade .2s;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modalcard{background:#0f1428;border:1px solid var(--card-brd);border-radius:22px;max-width:460px;width:100%;padding:24px;max-height:92vh;overflow-y:auto;animation:popUp .3s;position:relative;}
+@keyframes popUp{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modalcard h3{margin-bottom:12px;font-size:1.2rem;display:flex;gap:8px;align-items:center;}
+.modalcard .close{position:absolute;top:14px;right:14px;}
+/* pledge modal fullscreen */
+#pledgeModal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(600px 400px at 20% 10%,rgba(139,92,246,.45),transparent 60%),
+             radial-gradient(600px 400px at 85% 90%,rgba(236,72,153,.4),transparent 60%),
+             radial-gradient(500px 350px at 80% 15%,rgba(255,159,67,.3),transparent 60%),#05070f;}
+#pledgeModal.open{display:flex;animation:fadeIn .4s;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pledgePop{from{transform:scale(.92) translateY(16px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes flamePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15) rotate(-3deg)}}
+.pledge-card{text-align:center;background:rgba(11,14,28,.92);border:2px solid transparent;border-radius:30px;
+  padding:34px 28px;max-width:460px;width:100%;animation:pledgePop .45s cubic-bezier(.2,1.4,.4,1);
+  background-image:linear-gradient(rgba(11,14,28,.95),rgba(11,14,28,.95)),linear-gradient(135deg,#8b5cf6,#ec4899,#ff9f43,#22d3ee);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:0 0 60px rgba(236,72,153,.35),0 0 90px rgba(139,92,246,.25);}
+.pledge-flame{font-size:3.4rem;animation:flamePulse 1.6s ease-in-out infinite;display:inline-block;}
+.pledge-card{position:relative;overflow:hidden;}
+.pledge-float{position:absolute;font-size:1.1rem;opacity:.85;animation:floatUp 3.2s ease-in-out infinite;pointer-events:none;}
+@keyframes floatUp{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+.pledge-mascot{font-size:1.5rem;letter-spacing:6px;margin-top:2px;}
+.pledge-date{font-size:.8rem;font-weight:900;letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase;margin-top:6px;}
+.pledge-card h2{font-size:1.55rem;line-height:1.25;margin:10px 0 6px;
+  background:linear-gradient(90deg,#ff9f43,#ec4899,#8b5cf6,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.pledge-card p{font-size:1.05rem;color:var(--text);margin:8px 0 4px;line-height:1.5;font-weight:700;}
+.pledge-rules{font-size:.82rem;font-weight:900;color:var(--muted);letter-spacing:.4px;margin:12px 0;}
+.pledge-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 20px;}
+.pledge-stats .ms{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 6px;}
+.pledge-stats .l{font-size:.65rem;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.5px;}
+.pledge-stats .v{font-size:1.15rem;font-weight:900;margin-top:4px;}
+#btnPledge{width:100%;padding:17px;font-size:1.15rem;border:none;border-radius:16px;cursor:pointer;color:#fff;font-weight:900;
+  background:linear-gradient(90deg,#ff9f43,#ec4899,#8b5cf6);box-shadow:0 10px 30px rgba(236,72,153,.45);transition:transform .15s;}
+#btnPledge:hover{transform:scale(1.03);}
+#btnPledge:active{transform:scale(.98);}
+
+/* ---------- MOTIVATION POPUP ---------- */
+#motivPopup{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(120px);background:linear-gradient(135deg,#111326,#171030);border:1px solid var(--pink);border-radius:16px;padding:14px 20px;color:#fff;font-weight:800;z-index:400;opacity:0;transition:.35s;box-shadow:0 12px 40px rgba(236,72,153,.4),0 0 20px rgba(139,92,246,.3);max-width:90vw;text-align:center;pointer-events:auto;cursor:pointer;}
+#motivPopup.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.motivPopup-line{font-size:1.05rem;letter-spacing:.4px;}
+
+/* ---------- TOAST ---------- */
+#undoBar{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(80px);background:#1b1030;border:1px solid var(--pink);border-radius:999px;padding:10px 14px;font-weight:800;font-size:.88rem;z-index:350;transition:.3s;opacity:0;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);}
+#undoBar.show{transform:translateX(-50%) translateY(0);opacity:1;}
+#undoBar button{background:linear-gradient(90deg,#ec4899,#ff9f43);color:#fff;border:none;border-radius:999px;padding:6px 14px;font-weight:900;cursor:pointer;}
+#backupBanner{margin-top:12px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.5);border-radius:14px;padding:12px 14px;font-weight:800;font-size:.86rem;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.task{cursor:pointer;}
+#nowCard{background:linear-gradient(120deg,rgba(139,92,246,.25),rgba(236,72,153,.18),rgba(255,159,67,.18));border:1px solid rgba(236,72,153,.45);}
+#nowTitle{font-size:1.35rem;font-weight:900;margin:4px 0;}
+.ptsbadge{background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.55);color:#fbbf24;border-radius:999px;padding:2px 8px;font-size:.7rem;font-weight:900;}
+.goalbar{height:14px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:8px 0;}
+.goalbar>i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#fbbf24);border-radius:999px;transition:width .5s;}
+#urgeBtn{background:linear-gradient(90deg,#ef4444,#ec4899);color:#fff;border:none;border-radius:14px;padding:12px 16px;font-weight:900;cursor:pointer;font-size:.95rem;}
+.reportgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px;}
+.reportgrid .ms{background:rgba(255,255,255,.05);border-radius:14px;padding:12px;text-align:center;}
+.reportgrid .l{font-size:.7rem;color:var(--muted);font-weight:800;text-transform:uppercase;}
+.reportgrid .v{font-size:1.05rem;font-weight:900;margin-top:4px;}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#141a33;border:1px solid var(--card-brd);border-radius:999px;padding:11px 20px;font-weight:700;font-size:.9rem;z-index:300;transition:.35s;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ---------- MISC ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.hidden{display:none!important;}
+.muted{color:var(--muted);}
+.sect-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+.tabbtn{background:rgba(255,255,255,.05);border:1px solid var(--card-brd);color:var(--muted);padding:9px 15px;border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer;transition:.2s;}
+.tabbtn.active{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;border-color:transparent;}
+.celeb{text-align:center;padding:12px;border-radius:14px;margin-top:12px;background:linear-gradient(90deg,rgba(34,197,94,.18),rgba(34,211,238,.14));border:1px solid rgba(34,197,94,.4);font-weight:800;animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.3)}50%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+.confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden;}
+.cf{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
+footer{text-align:center;color:#5b647f;font-size:.75rem;margin-top:26px;font-weight:600;}
+</style>
+</head>
+<body>
+
+<div id="confetti"></div>
+
+<!-- PLEDGE MODAL (first open of the day) -->
+<div id="pledgeModal">
+  <div class="pledge-card">
+    <span class="pledge-float" style="top:18px;left:22px">💖</span>
+    <span class="pledge-float" style="top:26px;right:26px;animation-delay:.5s">✨</span>
+    <span class="pledge-float" style="bottom:90px;left:18px;animation-delay:1s">⭐</span>
+    <span class="pledge-float" style="bottom:110px;right:20px;animation-delay:1.5s">💜</span>
+    <span class="pledge-float" style="top:120px;left:14px;animation-delay:.8s">🌸</span>
+    <span class="pledge-float" style="top:130px;right:14px;animation-delay:1.2s">🦋</span>
+    <div class="pledge-flame">🔥</div>
+    <div class="pledge-mascot">🌅 💪 📚 💼 🏆</div>
+    <div class="pledge-date" id="pledgeDate">—</div>
+    <h2>BECOME UNRECOGNIZABLE<br>TO YOUR OLD SELF</h2>
+    <p>"Aaj main apna routine pura karunga.<br>No excuses."</p>
+    <div class="pledge-rules">🚫 NO DISTRACTION   •   💪 I CAN DO IT   •   🔥 SUCCESS IS NOT FOR LAZY</div>
+    <div class="pledge-stats">
+      <div class="ms"><div class="l">Aaj ke task</div><div class="v" id="pledgeTasks">—</div></div>
+      <div class="ms"><div class="l">Kul points</div><div class="v" id="pledgePoints">—</div></div>
+      <div class="ms"><div class="l">Streak</div><div class="v" id="pledgeStreak">—</div></div>
+    </div>
+    <div id="pledgeLevel" style="font-weight:900;color:#fbbf24;margin-bottom:14px">👑 Level 1</div>
+    <button id="btnPledge">🔥 Main ready hu — din shuru karo</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <h1 id="mainHeading">BECOME UNRECOGNIZABLE TO YOUR OLD SELF</h1>
+    <div id="headlineLine" class="headline-line"></div>
+    <div class="sub">Daily OS • <b>Discipline</b> + <b>Money</b> • Apni nayi identity banao</div>
+  </div>
+
+  <!-- DATE + COUNTDOWN -->
+  <div class="dateline">
+    <span class="chip">📅 <span id="dateTxt"></span></span>
+    <span id="countdownChip" class="countdown-chip hidden">⏳ Lock me: <span id="countdownTxt">--:--:--</span></span>
+    <span class="chip">🔥 Streak <b id="streakTxt">0 din</b></span>
+    <span class="chip">👑 <b id="levelTxt">Level 1</b></span>
+  </div>
+  <div class="motiv" id="motiv"></div>
+
+  <!-- DISCIPLINE BAR -->
+  <div class="card discipline">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      <b id="levelBig" style="font-size:1.05rem;color:#fbbf24">👑 Level 1 — Shuruaat 🌱</b>
+      <span id="levelPts" style="font-size:.82rem;font-weight:800;color:var(--muted)">0 points</span>
+    </div>
+    <div class="goalbar" style="margin:0 0 16px"><i id="levelFill" style="width:0%;background:linear-gradient(90deg,#fbbf24,#ec4899,#8b5cf6)"></i></div>
+    <div class="label">Is month ka proper kaam: <b><span id="discPctNum">0</span>%</b></div>
+    <div class="bar"><div class="fill" id="discFill"></div></div>
+    <div class="disc-stats">
+      <div class="s">Month Points <b id="discDone">0</b></div>
+      <div class="s">Total Possible <b id="discTotal">0</b></div>
+      <div class="s orange">Day <b id="discDayNum">1</b>/<b id="discDaysTotal">30</b></div>
+      <div class="s green">Current streak <b id="discStreak">0 din</b></div>
+    </div>
+  </div>
+
+  <!-- EDIT MODE BANNER -->
+  <div id="editBanner" class="hidden" style="text-align:center;margin-top:10px">
+    <span class="edit-badge">✏️ EDIT MODE ON</span> &nbsp; <button class="btn ghost sm" id="btnDoneEditing" style="margin-left:8px">✅ Done Editing</button>
+  </div>
+
+  <!-- NOW CARD -->
+  <div class="card" id="nowCard">
+    <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+      <div style="flex:1;min-width:220px">
+        <div style="font-size:.75rem;font-weight:900;letter-spacing:1px;color:var(--pink)">🔴 ABHI KYA KARNA HAI</div>
+        <div id="nowTitle">—</div>
+        <div id="nowSub" class="muted" style="font-weight:700;font-size:.88rem">—</div>
+      </div>
+      <div style="text-align:center">
+        <button id="urgeBtn">😤 Urge aaya!</button>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+          <button class="btn ghost sm" id="btnNight">🌙 Din ka review</button>
+        </div>
+        <div id="urgeInfo" style="font-size:.78rem;font-weight:800;color:var(--muted);margin-top:6px">Aaj urge haraya: 0 baar</div>
+      </div>
+    </div>
+  </div>
+  <div class="card hidden" id="weeklyCard">
+    <h2><span class="dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span> 📋 Sunday Weekly Report</h2>
+    <div class="reportgrid" id="weeklyReport"></div>
+  </div>
+  <div style="text-align:center;margin:-6px 0 14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <span id="weeklyBtnWrap"><button class="btn ghost sm" id="btnWeeklyShow">📋 Weekly report dekho</button></span>
+  </div>
+
+  <!-- ROUTINE -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--orange);box-shadow:0 0 10px var(--orange)"></span> Aaj ka Daily Routine</h2>
+    <div class="progressrow">
+      <div class="ringbox" style="min-width:min(400px,100%);flex:0 1 440px;width:100%">
+        <div style="text-align:center"><b>💎 Daily Progress</b></div>
+        <div class="diawrap" style="position:relative;width:min(340px,88vw);height:min(340px,88vw);margin:6px auto 0">
+          <svg viewBox="0 0 300 300" style="width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(236,72,153,.35))">
+            <defs>
+              <linearGradient id="diaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8b5cf6"/><stop offset="50%" stop-color="#ec4899"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <rect x="55" y="55" width="190" height="190" rx="58" transform="rotate(45 150 150)"
+              fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)" stroke-width="17"/>
+            <rect id="diaFill" x="55" y="55" width="190" height="190" rx="58" transform="rotate(45 150 150)"
+              fill="none" stroke="url(#diaGrad)" stroke-width="17" stroke-linecap="round"
+              pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .6s ease"/>
+            <rect x="78" y="78" width="144" height="144" rx="44" transform="rotate(45 150 150)"
+              fill="rgba(18,13,46,.92)" stroke="rgba(255,255,255,.12)"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <span id="ringPct" style="font-size:3.4rem;font-weight:900;line-height:1">0%</span>
+            <div class="sub" id="ringSub" style="color:var(--muted);font-weight:800;font-size:.85rem;margin-top:6px">0/11 tasks</div>
+          </div>
+        </div>
+        <div class="ringcount" style="text-align:center">Daily progress: <b id="ringPct2">0%</b> • <b id="rectPct" style="color:#fbbf24">0%</b></div>
+        <div class="flipclock">
+          <div class="flipcard mech" id="flipH"><div class="num">--</div></div>
+          <div class="flipcard mech" id="flipM"><div class="num">--</div></div>
+          <div class="flipcard mech sec" id="flipS"><div class="num">--</div></div>
+        </div>
+        <div style="text-align:center;margin-top:10px">
+          <span id="flipAP" style="display:inline-block;background:linear-gradient(90deg,#8b5cf6,#ec4899,#f59e0b);
+            color:#fff;font-weight:900;letter-spacing:3px;padding:5px 22px;border-radius:999px;
+            box-shadow:0 6px 18px rgba(236,72,153,.45)">AM • IST</span>
+        </div>
+        <div style="margin-top:16px">
+          <label style="font-weight:900;font-size:.85rem">🎯 Aaj ka Mission</label>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <input class="inp" id="missionInp" type="text" maxlength="90"
+              placeholder="Aaj ka sabse bada kaam likho...">
+            <button class="btn sm" id="btnMission">Set</button>
+          </div>
+          <div id="missionTxt" style="font-weight:900;color:#fbbf24;margin-top:8px;text-align:center"></div>
+        </div>
+      </div>
+      <div class="tasks" id="taskList"></div>
+    </div>
+    <div style="font-size:.78rem;font-weight:800;color:var(--red);margin-top:6px;text-align:center;" id="coachWarn" class="hidden">⚠️ Streak khatre me hai! Phone side me rakho, kaam khatam karo.</div>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn ghost sm" id="btnEditRoutine">✏️ Edit Routine</button>
+      <button class="btn ghost sm" id="btnAddTask">➕ Add Task</button>
+    </div>
+    <div class="celeb hidden" id="celebBox">🏆 Perfect Day! Old self haar gaya, naya tu jeet gaya. ✨</div>
+  </div>
+
+  <!-- MONEY -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--green);box-shadow:0 0 10px var(--green)"></span> Money Tracker (₹)</h2>
+    <div class="grid2">
+      <div class="field">
+        <label>Aaj kitne ₹ kamaye?</label>
+        <input class="inp" id="inEarn" type="number" min="0" step="1" placeholder="e.g. 500">
+      </div>
+      <div class="field">
+        <label>Aaj kitne ₹ kharch kiye?</label>
+        <input class="inp" id="inSpent" type="number" min="0" step="1" placeholder="e.g. 120">
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field">
+        <label>Kya kharida / kahan se kamaya?</label>
+        <input class="inp" id="inNote" type="text" placeholder="e.g. Biscuit, Stream support, Rapido...">
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <select class="inp" id="inCat">
+          <option value="🍪 Khana">🍪 Khana / Nashta</option>
+          <option value="🛵 Travel">🛵 Travel</option>
+          <option value="📱 Recharge">📱 Recharge / Bill</option>
+          <option value="🎮 Stream">🎮 Stream / BGMI</option>
+          <option value="💼 Kaam">💼 Kaam</option>
+          <option value="🛍️ Shopping">🛍️ Shopping</option>
+          <option value="📌 Other">📌 Other</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn green" style="margin-top:12px;width:100%" id="btnSaveMoney">💾 Save entry</button>
+
+    <div class="moneysum">
+      <div class="ms green"><div class="l">Aaj kamaya</div><div class="v" id="mTodayEarn">₹0</div></div>
+      <div class="ms red"><div class="l">Aaj kharch</div><div class="v" id="mTodaySpent">₹0</div></div>
+      <div class="ms cyan"><div class="l">Aaj ka net</div><div class="v" id="mTodayNet">₹0</div></div>
+    </div>
+    <div style="margin-top:16px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35);border-radius:16px;padding:14px">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <b>🎯 Is month ka paisa goal</b>
+        <span style="display:flex;gap:8px;align-items:center">
+          <input class="inp" id="goalInput" type="number" min="0" step="500" style="width:130px;padding:8px" placeholder="₹ goal">
+          <button class="btn green sm" id="btnSetGoal">Set</button>
+        </span>
+      </div>
+      <div class="goalbar"><i id="goalFill" style="width:0%"></i></div>
+      <div id="goalText" style="font-size:.85rem;font-weight:800;color:var(--muted)">Goal set karo</div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label>🔍 Entry dhundo (naam ya category)</label>
+      <input class="inp" id="entrySearch" type="text" placeholder="e.g. biscuit, khana, stream...">
+    </div>
+    <div class="entries" id="todayEntries" style="margin-top:10px"></div>
+    <div style="font-size:.8rem;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 8px">🔒 Pichle 7 din ka hisaab (sirf dekh sakte ho)</div>
+    <div class="entries" id="moneyHistory7"></div>
+
+    <div class="sect-tabs">
+      <button class="tabbtn active" data-tab="daily">📊 Daily Chart</button>
+      <button class="tabbtn" data-tab="monthly">📈 Monthly Chart</button>
+      <button class="tabbtn" data-tab="summary">🧮 Summary</button>
+    </div>
+
+    <div id="tab-daily" class="tabpane">
+      <h3 style="margin:14px 0 4px;font-size:.9rem;color:var(--muted);font-weight:800">Is mahine ka daily earned vs spent (₹)</h3>
+      <div class="chart" id="dailyChart"></div>
+      <div class="chart-legend"><span><i class="sw" style="background:#22c55e"></i>Kamaya</span><span><i class="sw" style="background:#ef4444"></i>Kharch</span><span>👆 Tap/hover karke dekho</span></div>
+    </div>
+
+    <div id="tab-monthly" class="tabpane hidden">
+      <h3 style="margin:14px 0 4px;font-size:.9rem;color:var(--muted);font-weight:800">Month-by-month net profit / loss (₹)</h3>
+      <div class="mchart" id="monthChart"></div>
+    </div>
+
+    <div id="tab-summary" class="tabpane hidden">
+      <div class="moneysum" style="margin-top:14px">
+        <div class="ms cyan"><div class="l">Month kamaya</div><div class="v" id="mMonthEarn">₹0</div></div>
+        <div class="ms red"><div class="l">Month kharch</div><div class="v" id="mMonthSpent">₹0</div></div>
+        <div class="ms green"><div class="l">Month net</div><div class="v" id="mMonthNet">₹0</div></div>
+      </div>
+      <div class="moneysum">
+        <div class="ms green"><div class="l">Best earning day</div><div class="v" id="mBestDay" style="font-size:1rem">—</div></div>
+        <div class="ms red"><div class="l">Highest spending day</div><div class="v" id="mHighSpend" style="font-size:1rem">—</div></div>
+        <div class="ms orange"><div class="l">Avg daily net</div><div class="v" id="mAvgNet">₹0</div></div>
+      </div>
+      <h3 style="margin:16px 0 8px;font-size:.9rem;color:var(--muted);font-weight:800">🧾 Is month paisa kahan gaya / kahan se aaya</h3>
+      <div class="entries" id="catSummary"></div>
+      <div class="moneysum" style="display:none">
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--violet);box-shadow:0 0 10px var(--violet)"></span> History & Calendar</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="chip" id="calMonthLabel">December 2026</span>
+      <div class="btnrow">
+        <button class="btn ghost sm" id="calPrev">◀</button>
+        <button class="btn ghost sm" id="calNext">▶</button>
+        <button class="btn ghost sm" id="calToday">Today</button>
+      </div>
+    </div>
+    <div class="cal" id="calGrid"></div>
+    <div class="muted" style="font-size:.74rem;margin-top:12px;font-weight:600">🟢 Good day (80%+) &nbsp; 🟡 Average (50–79%) &nbsp; 🔴 Bad day (&lt;50%) &nbsp; • 🔒 = Locked (past/future). Sirf aaj editable hai.</div>
+  </div>
+
+  <!-- DATA -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--pink);box-shadow:0 0 10px var(--pink)"></span> Data & Monthly Reset</h2>
+    <div class="btnrow">
+      <button class="btn ghost sm" id="btnExport">📥 Export data (JSON)</button>
+      <button class="btn ghost sm" id="btnImport">📤 Import data</button>
+      <button class="btn red sm" id="btnReset">🔄 Monthly Reset</button>
+      <button class="btn red sm" id="btnHardReset">⚠️ Reset (10× din / 30× pura app)</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json" class="hidden">
+    <div id="backupBanner" class="hidden"><span>💾 Sunday backup time! Apna data export karke safe rakho.</span><button class="btn green sm" id="btnBackupNow">📥 Backup lo</button></div>
+    <div class="muted" style="font-size:.76rem;margin-top:12px;font-weight:600">🛡️ Data sirf aapke browser (localStorage) mein save hota hai — koi internet/login nahi chahiye. Monthly Reset se discipline history kabhi delete nahi hoti.</div>
+  </div>
+
+  <footer>Daily OS • BECOME UNRECOGNIZABLE • Made with ❤️ • Data aapke device par hi</footer>
+</div>
+
+<!-- GENERAL MODAL -->
+<div id="modal">
+  <div class="modalcard" id="modalCardContent">
+    <button class="iconbtn close" id="modalClose" style="position:absolute;top:14px;right:14px">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="motivPopup"></div>
+<div id="undoBar"><span id="undoTxt"></span><button id="undoBtn">↩️ Undo</button></div>
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   BECOME UNRECOGNIZABLE — Daily OS (v3 Strict Coach)
+   ========================================================= */
+const KEY = 'bur_daily_os_v3';
+const pad = n => String(n).padStart(2,'0');
+const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+function istNow(){
+  return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+}
+function todayKey(){
+  const d = istNow();
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function monthKeyOf(k){ return k.slice(0,7); }
+function monthLabel(mk){ const [y,m]=mk.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+y; }
+function daysInMonth(mk){ const [y,m]=mk.split('-').map(Number); return new Date(y,m,0).getDate(); }
+function addMonth(mk,n){ const [y,m]=mk.split('-').map(Number); const d=new Date(y,m-1+n,1); return d.getFullYear()+'-'+pad(d.getMonth()+1); }
+function dateLabel(k){ const [y,m,d]=k.split('-').map(Number); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(y,m-1,d).getDay()]+', '+d+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+y; }
+function isToday(k){ return k === todayKey(); }
+function isPast(k){ return k < todayKey(); }
+function isFuture(k){ return k > todayKey(); }
+
+function defaultTasks(){
+  return [
+    {id:'t1', time:'5:00 AM',              name:'Subah uthna (Wake up)',        icon:'🌅', color:'#ff9f43', points:3},
+    {id:'t2', time:'5:20 AM',              name:'Nahana (Bath)',                icon:'🚿', color:'#22d3ee'},
+    {id:'t3', time:'6:00 AM',              name:'Breakfast',                    icon:'🍳', color:'#fbbf24'},
+    {id:'t4', time:'6:30 – 11:00 AM',      name:'Focus Work / Skill Practice',  icon:'💻', color:'#8b5cf6', points:3},
+    {id:'t5', time:'11:00 – 12:00 PM',     name:'Break / Rest',                 icon:'☕', color:'#ec4899'},
+    {id:'t6', time:'12:00 – 1:00 PM',      name:'Khana banana + khana',         icon:'🍛', color:'#fb923c'},
+    {id:'t7', time:'1:00 – 5:00 PM',       name:'Study',                        icon:'📚', color:'#22c55e', points:3},
+    {id:'t8', time:'5:00 – 6:30 PM',       name:'Rest / Ghumna (Walk)',         icon:'🚶', color:'#06b6d4'},
+    {id:'t9', time:'6:30 – 7:00 PM',       name:'Dinner',                       icon:'🍽️', color:'#f472b6'},
+    {id:'t10',time:'7:00 – 11:00 PM',      name:'Kaam (Work)',                  icon:'💼', color:'#3b82f6', points:3},
+    {id:'t11',time:'11:00 PM',             name:'Sona (Sleep)',                 icon:'😴', color:'#6366f1'},
+  ];
+}
+function defaultState(){
+  return {version:3, tasks:defaultTasks(), taskHistory:{}, moneyHistory:{}, archivedMonths:{}, currentMonthKey:monthKeyOf(todayKey()), pledged:{}, lastPopup:0, snapshots:{}, lastBackupExport:0, moneyGoal:20000, urgeHistory:{}, pointsV2:true};
+}
+function normalizeState(s){
+  if(!s || !Array.isArray(s.tasks)) return null;
+  s.version=3;
+  s.tasks=s.tasks.filter(t=>t&&typeof t==='object').map((t,i)=>({
+    id:String(t.id||('t'+(i+1))), time:String(t.time||'Anytime'),
+    name:String(t.name||'Task'), icon:String(t.icon||'📌').slice(0,4),
+    color:/^#[0-9a-f]{6}$/i.test(t.color||'')?t.color:'#8b5cf6',
+    points:[1,2,3].includes(+t.points)?+t.points:(/work|study|focus|kaam|uthna|wake/i.test(t.name||'')?3:1)}));
+  if(!s.pointsV2){ s.tasks.forEach(t=>{ if(/uthna|wake/i.test(t.name)) t.points=3; }); s.pointsV2=true; }
+  s.taskHistory=s.taskHistory||{}; s.moneyHistory=s.moneyHistory||{};
+  s.archivedMonths=s.archivedMonths||{}; s.pledged=s.pledged||{};
+  s.snapshots=s.snapshots||{};
+  if(s.lastPopup===undefined) s.lastPopup=0;
+  if(s.lastBackupExport===undefined) s.lastBackupExport=0;
+  if(s.moneyGoal===undefined) s.moneyGoal=20000;
+  s.urgeHistory=s.urgeHistory||{};
+  if(!/^\d{4}-\d{2}$/.test(s.currentMonthKey||'')) s.currentMonthKey=monthKeyOf(todayKey());
+  return s;
+}
+function mergeMissing(dst, src){
+  // src fills only what dst is missing; existing (locked) data always wins
+  if(!src) return dst;
+  ['taskHistory','moneyHistory','archivedMonths','pledged','snapshots'].forEach(k=>{
+    Object.keys(src[k]||{}).forEach(d=>{ if(!(d in dst[k])) dst[k][d]=src[k][d]; });
+  });
+  return dst;
+}
+function rolloverMonth(st){
+  const actual=monthKeyOf(todayKey());
+  if(st.currentMonthKey<actual){
+    // archive every finished month, then jump to the real current month
+    let mk=st.currentMonthKey;
+    while(mk<actual){
+      {
+        let earned=0,spent=0;
+        Object.keys(st.moneyHistory).forEach(d=>{
+          if(d.slice(0,7)===mk) (st.moneyHistory[d]||[]).forEach(e=>{earned+=+e.earned||0;spent+=+e.spent||0;});
+        });
+        st.archivedMonths[mk]={earned,spent,net:earned-spent,archivedAt:new Date().toISOString(),auto:true};
+      }
+      mk=addMonth(mk,1);
+    }
+    st.currentMonthKey=actual;
+  }
+}
+function load(){
+  let v3=null, v1=null;
+  try{ v3=normalizeState(JSON.parse(localStorage.getItem(KEY))); }catch(e){}
+  try{ v1=normalizeState(JSON.parse(localStorage.getItem('bur_daily_os_v1'))); }catch(e){}
+  let st;
+  if(v3 && v1) st=mergeMissing(v3, v1);       // both exist: v3 wins, old history filled in
+  else st=v3 || v1 || defaultState();          // migrate old v1 data if that's all there is
+  // freeze snapshots for existing past history (best available record)
+  Object.keys(st.taskHistory).forEach(d=>{
+    if(d<todayKey() && !st.snapshots[d]){
+      st.snapshots[d]={tasks:JSON.parse(JSON.stringify(st.tasks)),
+        doneIds:Object.keys(st.taskHistory[d]||{}).filter(id=>st.taskHistory[d][id])};
+    }
+  });
+  rolloverMonth(st);
+  try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+  return st;
+}
+let state = load();
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+/* ---------- EDIT MODE ---------- */
+let editMode = false;
+let calMk = monthKeyOf(todayKey());
+let lastConfettiKey = null;
+
+/* ---------- HELPERS ---------- */
+function taskDone(date, taskId){
+  const snap=state.snapshots && state.snapshots[date];
+  if(isPast(date) && snap) return (snap.doneIds||[]).includes(taskId);
+  return !!(state.taskHistory[date] && state.taskHistory[date][taskId]);
+}
+function taskStartMinutes(str){
+  const parts=[...String(str).matchAll(/(\d{1,2}):(\d{2})\s*(AM|PM)?/gi)];
+  if(!parts.length) return null;
+  const first=parts[0], last=parts[parts.length-1];
+  let start=toMinutes(first[1],first[2],first[3]||last[3]);
+  if(parts.length>1 && !first[3]){
+    const end=toMinutes(last[1],last[2],last[3]);
+    if(start>=end) start-=720;   // 11:00 – 12:00 PM = 11 AM start
+  }
+  return start;
+}
+function sortTasks(){ state.tasks.sort((a,b)=>(taskStartMinutes(a.time)??9999)-(taskStartMinutes(b.time)??9999)); }
+function syncTodaySnapshot(){
+  const d=todayKey();
+  state.snapshots[d]={tasks:JSON.parse(JSON.stringify(state.tasks)),
+    doneIds:state.tasks.filter(t=>taskDone(d,t.id)).map(t=>t.id)};
+}
+function ensureSnapshot(date){
+  if(isPast(date) && !state.snapshots[date]){
+    state.snapshots[date]={tasks:JSON.parse(JSON.stringify(state.tasks)),
+      doneIds:Object.keys(state.taskHistory[date]||{}).filter(id=>state.taskHistory[date][id])};
+    save();
+  }
+  return state.snapshots[date];
+}
+function dayTasks(date){
+  if(isPast(date)){ const snap=ensureSnapshot(date); if(snap) return snap.tasks; }
+  return state.tasks;
+}
+function setTaskDone(date, taskId, val){
+  if(isPast(date) || isFuture(date)){ toast('🔒 No cheating. Kal ka kaam kal karna tha. Aaj par focus karo.'); return; }
+  if(!state.taskHistory[date]) state.taskHistory[date] = {};
+  if(val) state.taskHistory[date][taskId] = true; else delete state.taskHistory[date][taskId];
+  syncTodaySnapshot();
+  save();
+}
+function dayDoneCount(date){
+  const tasks=dayTasks(date);
+  let c=0; tasks.forEach(t=>{ if(taskDone(date,t.id)) c++; }); return c;
+}
+function taskPoints(t){ return [1,2,3].includes(+t.points)?+t.points:1; }
+function dayPoints(date){
+  const tasks=dayTasks(date);
+  let done=0,total=0;
+  tasks.forEach(t=>{ total+=taskPoints(t); if(taskDone(date,t.id)) done+=taskPoints(t); });
+  return {done,total};
+}
+function dayPct(date){
+  const p=dayPoints(date);
+  if(!p.total) return 0;
+  return Math.round(p.done/p.total*100);
+}
+function moneyEntries(date){ return state.moneyHistory[date] || []; }
+function dayMoney(date){
+  let earned=0, spent=0;
+  moneyEntries(date).forEach(e=>{ earned += (e.earned||0); spent += (e.spent||0); });
+  return {earned, spent, net: earned-spent};
+}
+
+/* ---------- MONTHLY DISCIPLINE (FULL MONTH FORMULA) ---------- */
+function monthDiscipline(mk){
+  const totalDays = daysInMonth(mk);
+  let doneCount = 0, possibleCount = 0;
+  for(let d=1; d<=totalDays; d++){
+    const key = mk+'-'+pad(d);
+    const dp=dayPoints(key);
+    possibleCount += dp.total;
+    doneCount += dp.done;
+  }
+  const pct = possibleCount ? Math.round((doneCount / possibleCount) * 1000) / 10 : 0;
+  const now = istNow();
+  const currentDayNum = (mk===monthKeyOf(todayKey())) ? Math.min(totalDays, now.getDate()) : totalDays;
+  return { done: doneCount, total: possibleCount, pct, dayNum: currentDayNum, daysTotal: totalDays };
+}
+
+/* ---------- STREAK ---------- */
+function currentStreak(){
+  let streak=0;
+  let d = istNow();
+  const today = todayKey();
+  if(dayPct(today) < 80) d.setDate(d.getDate()-1);
+  for(;;){
+    const key = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    if(dayPct(key) >= 80){ streak++; d.setDate(d.getDate()-1); }
+    else break;
+  }
+  return streak;
+}
+
+/* ---------- MONEY MONTHLY ---------- */
+function monthMoney(mk){
+  let earned=0, spent=0, best=null, high=null;
+  const n=daysInMonth(mk);
+  for(let d=1; d<=n; d++){
+    const key=mk+'-'+pad(d); const m=dayMoney(key);
+    earned+=m.earned; spent+=m.spent;
+    if(m.earned>0 && (!best || m.earned>best.net)) best={day:d, net:m.earned, label:m.earned};
+    if(m.spent>0 && (!high || m.spent>high.net)) high={day:d, net:m.spent, label:m.spent};
+  }
+  const net=earned-spent;
+  let daysWithData=0; for(let d=1;d<=n;d++){ const m=dayMoney(mk+'-'+pad(d)); if(m.earned>0||m.spent>0) daysWithData++; }
+  const avg = daysWithData? net/daysWithData : 0;
+  return {earned, spent, net, best, high, avg};
+}
+
+/* ---------- LATE TASK CHECK ---------- */
+function toMinutes(h,mi,ap){
+  h=parseInt(h); mi=parseInt(mi); ap=(ap||'').toUpperCase();
+  if(ap==='PM' && h!==12) h+=12;
+  if(ap==='AM' && h===12) h=0;
+  return h*60+mi;
+}
+function taskEndMinutes(str){
+  const parts=[...String(str).matchAll(/(\d{1,2}):(\d{2})\s*(AM|PM)?/gi)];
+  if(!parts.length) return Infinity;
+  const last=parts[parts.length-1];
+  let ap=last[3];
+  if(!ap && parts.length>1) ap=parts[0][3];
+  let end=toMinutes(last[1],last[2],ap);
+  if(parts.length===1) end+=30; // single-time task: 30 min grace
+  return end;
+}
+function isTaskLate(t){
+  if(editMode) return false;
+  const date = todayKey();
+  if(taskDone(date,t.id)) return false;
+  const now = istNow();
+  const curMin = now.getHours()*60+now.getMinutes();
+  return taskEndMinutes(t.time) < curMin;
+}
+
+/* ---------- MOTIVATION LINES ---------- */
+const MOTIV_LINES = [
+  "🚫 NO DISTRACTION. Sirf kaam.",
+  "🚫 NO PORN. NO MASTURBATION. Energy bachao, future banao.",
+  "💪 I CAN DO IT. Main kar sakta hu.",
+  "🔥 SUCCESS IS NOT FOR LAZY PEOPLE.",
+  "😤 Old self ko harana hai — aaj, abhi.",
+  "⏳ Time kisi ka wait nahi karta. Uth, kaam kar.",
+  "🏆 Discipline > Motivation. Mood ho ya na ho, kaam hoga.",
+  "📵 Phone baad me. Pehle task complete.",
+  "🌅 5 baje uthne wala hi jeet-ta hai.",
+  "💰 Paise kamana hai toh pehle khud ko banana padega.",
+  "🧠 Ek din ka discipline = ek din aage. Chain mat todo.",
+  "👑 BECOME UNRECOGNIZABLE TO YOUR OLD SELF."
+];
+let lastMotivLine = null;
+function randomMotivLine(){
+  let line;
+  do { line = MOTIV_LINES[Math.floor(Math.random()*MOTIV_LINES.length)]; } while(line===lastMotivLine && MOTIV_LINES.length>1);
+  lastMotivLine = line;
+  return line;
+}
+function showMotivPopup(line){
+  const p = document.getElementById('motivPopup');
+  p.innerHTML = `<div class="motivPopup-line">${line}</div>`;
+  p.classList.add('show');
+  setTimeout(()=>{ p.classList.remove('show'); }, 5000);
+}
+function canShowMotiv(){
+  const now = Date.now();
+  if(now - state.lastPopup < 5*60*1000) return false;
+  state.lastPopup = now; save();
+  return true;
+}
+function maybeMotiv(){
+  if(canShowMotiv()) showMotivPopup(randomMotivLine());
+}
+
+/* ---------- RENDER ---------- */
+function renderTabs(){
+  renderDailyChart(state.currentMonthKey);
+  renderMonthChart();
+}
+function fmtDur(mins){
+  mins=Math.max(0,Math.round(mins));
+  const h=Math.floor(mins/60), m=mins%60;
+  return h? h+' ghante '+m+' minute' : m+' minute';
+}
+let lastFlipSec='';
+function renderFlipClock(){
+  const now=istNow();
+  let h=now.getHours(); const ap=h>=12?'PM':'AM'; h=h%12||12;
+  const hh=pad(h), mm=pad(now.getMinutes()), ss=pad(now.getSeconds());
+  const set=(id,val)=>{ const el=document.getElementById(id);
+    if(el.querySelector('.num').textContent!==val){
+      el.querySelector('.num').textContent=val;
+      el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+    }};
+  set('flipH',String(h)); set('flipM',mm); set('flipS',ss);
+  document.getElementById('flipAP').textContent=ap+' • IST';
+}
+function renderNow(){
+  const now=istNow(); const cur=now.getHours()*60+now.getMinutes();
+  let current=null,next=null;
+  state.tasks.forEach(t=>{
+    const st=taskStartMinutes(t.time); if(st===null) return;
+    const en=taskEndMinutes(t.time);
+    if(cur>=st && cur<en) current={t,en};
+    if(st>cur && (!next || st<next.st)) next={t,st};
+  });
+  const title=document.getElementById('nowTitle'), sub=document.getElementById('nowSub');
+  if(current){
+    const done=taskDone(todayKey(),current.t.id);
+    title.textContent=current.t.icon+' '+current.t.name+(done?' ✅':'');
+    sub.textContent=(done?'Ye task ho gaya. ':'Chal raha hai — '+fmtDur(current.en-cur)+' bache. ')
+      +(next? 'Agla: '+next.t.icon+' '+next.t.name+' ('+next.t.time+')' : 'Aaj ka aakhri task hai.');
+  } else if(next){
+    title.textContent=next.t.icon+' '+next.t.name;
+    sub.textContent='Agla task '+fmtDur(next.st-cur)+' me shuru hoga ('+next.t.time+'). Tab tak phone side me rakho.';
+  } else {
+    title.textContent='🌙 Din khatam';
+    sub.textContent='Saare task ka time beet gaya. Kal subah 5 baje phir shuru.';
+  }
+  const uc=state.urgeHistory[todayKey()]||0;
+  document.getElementById('urgeInfo').textContent='Aaj urge haraya: '+uc+' baar 💪';
+}
+function weeklyReportData(){
+  let pctSum=0,days=0,perfect=0,earned=0,spent=0,best=null;
+  const miss={};
+  for(let i=6;i>=0;i--){
+    const dd=istNow(); dd.setDate(dd.getDate()-i);
+    const key=dd.getFullYear()+'-'+pad(dd.getMonth()+1)+'-'+pad(dd.getDate());
+    const hasRecord = key===todayKey() || state.taskHistory[key] || state.moneyHistory[key] || state.pledged[key];
+    if(!hasRecord) continue;
+    const pct=dayPct(key); pctSum+=pct; days++;
+    if(pct===100) perfect++;
+    if(!best||pct>best.pct) best={key,pct};
+    const m=dayMoney(key); earned+=m.earned; spent+=m.spent;
+    const nowM=istNow().getHours()*60+istNow().getMinutes();
+    dayTasks(key).forEach(t=>{
+      if(taskDone(key,t.id)) return;
+      if(key===todayKey() && taskEndMinutes(t.time)>nowM) return; // abhi time baki hai, miss nahi
+      miss[t.name]=(miss[t.name]||0)+1;
+    });
+  }
+  const entries=Object.entries(miss).sort((a,b)=>b[1]-a[1]);
+  let weak;
+  if(!entries.length) weak='Koi nahi 🏆';
+  else if(entries[0][1]<=1) weak='Abhi data kam hai';
+  else{
+    const top=entries.filter(e=>e[1]===entries[0][1]).map(e=>e[0]);
+    weak=(top.length>2? top.length+' task barabar' : top.join(' + '))+' ('+entries[0][1]+' baar miss)';
+  }
+  return {avg:days?Math.round(pctSum/days):0,perfect,earned,spent,net:earned-spent,best:best||{key:todayKey(),pct:0},weak};
+}
+function weeklyHtml(r){
+  return `
+    <div class="ms"><div class="l">Hafte ki discipline</div><div class="v">${r.avg}%</div></div>
+    <div class="ms"><div class="l">Perfect din</div><div class="v">${r.perfect} / 7</div></div>
+    <div class="ms"><div class="l">Sabse achha din</div><div class="v" style="font-size:.9rem">${dateLabel(r.best.key)} • ${r.best.pct}%</div></div>
+    <div class="ms"><div class="l">Sabse zyada miss hua task</div><div class="v" style="font-size:.9rem">${esc(r.weak)}</div></div>
+    <div class="ms"><div class="l">Hafte me kamaya</div><div class="v">${fmtINR(r.earned)}</div></div>
+    <div class="ms"><div class="l">Hafte me kharch</div><div class="v">${fmtINR(r.spent)}</div></div>
+    <div class="ms"><div class="l">Hafte ka net</div><div class="v">${r.net>=0?'+':''}${fmtINR(r.net)}</div></div>`;
+}
+function renderWeekly(){
+  const isSun=istNow().getDay()===0;
+  document.getElementById('weeklyCard').classList.toggle('hidden',!isSun);
+  document.getElementById('weeklyBtnWrap').style.display=isSun?'none':'';
+  if(isSun) document.getElementById('weeklyReport').innerHTML=weeklyHtml(weeklyReportData());
+}
+function renderGoal(){
+  const goal=+state.moneyGoal||0;
+  const mk=monthKeyOf(todayKey());
+  const m=monthMoney(mk);
+  const input=document.getElementById('goalInput');
+  if(document.activeElement!==input) input.value=goal||'';
+  const pct=goal?Math.min(100,m.earned/goal*100):0;
+  document.getElementById('goalFill').style.width=pct+'%';
+  const left=Math.max(0,goal-m.earned);
+  const daysLeft=daysInMonth(mk)-istNow().getDate()+1;
+  document.getElementById('goalText').textContent=!goal
+    ? 'Goal set karo, phir bar bharega.'
+    : left<=0 ? `🏆 Goal pura! Is month ${fmtINR(m.earned)} kama liye (goal ${fmtINR(goal)}).`
+    : `${fmtINR(m.earned)} / ${fmtINR(goal)} (${Math.round(pct)}%) • ${fmtINR(left)} bache • roz ${fmtINR(Math.ceil(left/daysLeft))} kamana hai (${daysLeft} din bache)`;
+}
+function render(){
+  renderHeader(); renderDiscipline(); renderRingAndTasks(); renderMoney(); renderTabs(); renderCalendar(); renderNow(); renderWeekly(); renderGoal(); renderFlipClock(); renderMission();
+  renderCoach();
+  document.getElementById('streakTxt').textContent = currentStreak()+' din';
+  const lvInfo=levelInfo();
+  document.getElementById('levelTxt').textContent = lvInfo.label;
+  document.getElementById('levelBig').textContent = '👑 '+lvInfo.label;
+  document.getElementById('levelPts').textContent = lvInfo.pts+' points'
+    +(lvInfo.nextAt? ' • agla level '+lvInfo.nextAt+' points par' : ' • sabse upar 🏆');
+  document.getElementById('levelFill').style.width =
+    (lvInfo.nextAt? Math.min(100,lvInfo.pts/lvInfo.nextAt*100) : 100)+'%';
+  document.getElementById('discStreak').textContent = currentStreak()+' din';
+  document.body.classList.toggle('edit-mode', editMode);
+  renderBackupBanner();
+  document.getElementById('editBanner').classList.toggle('hidden', !editMode);
+  document.getElementById('btnEditRoutine').textContent = editMode ? '✅ Done Editing' : '✏️ Edit Routine';
+}
+function renderHeader(){
+  const t = todayKey();
+  document.getElementById('dateTxt').textContent = dateLabel(t);
+  const hl=document.getElementById('headlineLine'); if(!hl.textContent) hl.textContent = randomMotivLine();
+  const pct = dayPct(t);
+  let msg;
+  if(pct===100) msg = '🔥 Perfect day! Aaj aapne sab kuch kiya.';
+  else if(pct>=80) msg = '🚀 Bahut badhiya! Bas thoda aur.';
+  else if(pct>=50) msg = '💪 Achhi progress! Aur aage badho.';
+  else if(pct>0) msg = '🌱 Shuruaat ho gayi. Ek-ek task khatam karo.';
+  else msg = '✨ Aaj ki shuruaat. Pehla task tick karo.';
+  document.getElementById('motiv').innerHTML = msg;
+  // countdown to midnight IST
+  const now = istNow();
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+  const diff = tomorrow - now;
+  const h = Math.floor(diff/3600000).toString().padStart(2,'0');
+  const m = Math.floor((diff%3600000)/60000).toString().padStart(2,'0');
+  const s = Math.floor((diff%60000)/1000).toString().padStart(2,'0');
+  document.getElementById('countdownChip').classList.remove('hidden');
+  document.getElementById('countdownTxt').textContent = `${h}:${m}:${s}`;
+}
+
+function renderDiscipline(){
+  const mk = state.currentMonthKey;
+  const disc = monthDiscipline(mk);
+  document.getElementById('discPctNum').textContent = disc.pct;
+  document.getElementById('discFill').style.width = Math.min(100, disc.pct)+'%';
+  document.getElementById('discDone').textContent = disc.done;
+  document.getElementById('discTotal').textContent = disc.total;
+  document.getElementById('discDayNum').textContent = disc.dayNum;
+  document.getElementById('discDaysTotal').textContent = disc.daysTotal;
+}
+
+function taskStreak(id){
+  let streak=0; const d=istNow();
+  const keyOf=dt=>dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate());
+  if(!taskDone(keyOf(d),id)) d.setDate(d.getDate()-1);
+  for(let i=0;i<365;i++){
+    if(taskDone(keyOf(d),id)){ streak++; d.setDate(d.getDate()-1); } else break;
+  }
+  return streak;
+}
+function renderRingAndTasks(){
+  const date = todayKey();
+  const n=state.tasks.length;
+  let done=dayDoneCount(date);
+  let pct = dayPct(date);
+  animateNum(document.getElementById('ringPct'), pct);
+  const dp=dayPoints(date);
+  document.getElementById('ringSub').textContent = done+' / '+n+' tasks • '+dp.done+'/'+dp.total+' points';
+  document.getElementById('ringPct2').textContent = pct+'%';
+  document.getElementById('rectPct').textContent = pct+'% • '+dp.done+'/'+dp.total+' points';
+  document.getElementById('diaFill').setAttribute('stroke-dasharray', pct+' '+(100-pct));
+
+  const list = document.getElementById('taskList');
+  let lh='';
+  if(!state.tasks.length){
+    lh = '<div class="muted" style="text-align:center;padding:16px">Koi task nahi hai. Naya task add karo!</div>';
+  } else {
+    state.tasks.forEach(t=>{
+      const isDone=taskDone(date,t.id);
+      const late = isTaskLate(t);
+      const lockedCls = (isPast(date)||isFuture(date))?' locked':'';
+      const editBtns = editMode ? `
+        <button class="iconbtn edit" data-editid="${t.id}" title="Edit">✏️</button>
+        <button class="iconbtn del" data-delid="${t.id}" title="Delete">🗑️</button>` : '';
+      lh += `<div class="task ${isDone?'done':''}${late?' late':''}${lockedCls}" data-id="${t.id}" style="--tc:${t.color}">
+        <div class="ic">${esc(t.icon)}</div>
+        <div class="meta">
+          <div class="name">${esc(t.name)}</div>
+          <div class="time">⏰ ${esc(t.time)} &nbsp;<span class="ptsbadge">⭐ ${taskPoints(t)} point${taskPoints(t)>1?'s':''}</span>${taskStreak(t.id)>=2?` <span class="ptsbadge" style="background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.55);color:#fca5a5">🔥 ${taskStreak(t.id)} din streak</span>`:''}</div>
+          ${late?'<div class="late-badge">⏰ LATE</div>':''}
+        </div>
+        <div class="ed">${editBtns}</div>
+        <div class="check ${lockedCls?'locked':''}" data-check="${t.id}" ${lockedCls?'title="Locked"':''}>${checkSvg()}</div>
+      </div>`;
+    });
+  }
+  list.innerHTML=lh;
+
+  const celeb = document.getElementById('celebBox');
+  if(pct===100 && done>0){ celeb.classList.remove('hidden'); if(lastConfettiKey!==date){ lastConfettiKey=date; confetti(); } }
+  else celeb.classList.add('hidden');
+}
+function checkSvg(){ return `<svg viewBox="0 0 24 24" fill="none" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>`; }
+
+function renderCoach(){
+  const pct = dayPct(todayKey());
+  const warn = document.getElementById('coachWarn');
+  const now = istNow();
+  if(now.getHours() >= 20 && pct < 80){
+    const left=state.tasks.length-dayDoneCount(todayKey());
+    warn.textContent=`⚠️ Streak khatre me hai! Sirf ${left} task bache hain. Phone side me rakho, kaam khatam karo.`;
+    warn.classList.remove('hidden');
+  } else {
+    warn.classList.add('hidden');
+  }
+}
+
+function entryHtml(e, delBtn){
+  const name=esc(e.note||'Bina naam');
+  const cat=esc(e.cat||'📌 Other');
+  let lines='';
+  if((e.spent||0)>0) lines+=`<div style="flex:1"><b>${name}</b> <span style="color:var(--muted);font-size:.78rem">${cat}</span><div style="font-size:.8rem;color:var(--red);font-weight:800">🛒 ${fmtINR(e.spent)} ka kharida</div></div>`;
+  if((e.earned||0)>0) lines+=`<div style="flex:1"><b>${name}</b> <span style="color:var(--muted);font-size:.78rem">${cat}</span><div style="font-size:.8rem;color:var(--green);font-weight:800">💰 ${fmtINR(e.earned)} kamaya</div></div>`;
+  if(!lines) lines=`<div style="flex:1"><b>${name}</b></div>`;
+  return `<div class="entry">${lines}${delBtn||''}</div>`;
+}
+function renderMoney(){
+  const date=todayKey();
+  const locked = isPast(date) || isFuture(date);
+  const t=dayMoney(date);
+  document.getElementById('mTodayEarn').textContent = fmtINR(t.earned);
+  document.getElementById('mTodaySpent').textContent = fmtINR(t.spent);
+  const netEl=document.getElementById('mTodayNet');
+  netEl.textContent = (t.net>=0?'+':'')+fmtINR(t.net);
+  netEl.style.color = t.net>0?'var(--green)': t.net<0?'var(--red)':'var(--cyan)';
+
+  const box=document.getElementById('todayEntries');
+  box.classList.toggle('locked', locked);
+  const q=(document.getElementById('entrySearch').value||'').trim().toLowerCase();
+  const ents=moneyEntries(date).filter(e=>!q ||
+    (e.note||'').toLowerCase().includes(q) || (e.cat||'').toLowerCase().includes(q));
+  if(!ents.length){ box.innerHTML=q?'<div class="muted" style="font-size:.82rem;font-weight:600;text-align:center;padding:8px">🔍 Kuch nahi mila. Search saaf karo.</div>':locked?'<div class="muted" style="font-size:.82rem;font-weight:600;text-align:center;padding:8px">🔒 Locked — sirf aaj editable hai.</div>':'<div class="muted" style="font-size:.82rem;font-weight:600;text-align:center;padding:8px">Aaj koi money entry nahi. Upar se save karo.</div>'; }
+  else{
+    box.innerHTML = ents.map(e=>{
+      const delBtn = locked ? '' : `<button class="iconbtn editEntry" data-id="${e.id}" title="Edit">✏️</button><button class="iconbtn del delEntry" data-id="${e.id}" title="Delete">✕</button>`;
+      return entryHtml(e, delBtn);
+    }).join('');
+  }
+
+  const mk=state.currentMonthKey, m=monthMoney(mk);
+  document.getElementById('mMonthEarn').textContent=fmtINR(m.earned);
+  document.getElementById('mMonthSpent').textContent=fmtINR(m.spent);
+  const mn=document.getElementById('mMonthNet');
+  mn.textContent=(m.net>=0?'+':'')+fmtINR(m.net);
+  mn.style.color=m.net>0?'var(--green)':m.net<0?'var(--red)':'var(--cyan)';
+  document.getElementById('mBestDay').textContent = m.best? m.best.day+' '+monthLabel(mk)+' • '+fmtINR(m.best.net) : '—';
+  document.getElementById('mHighSpend').textContent = m.high? m.high.day+' '+monthLabel(mk)+' • '+fmtINR(m.high.net) : '—';
+  document.getElementById('mAvgNet').textContent = (m.avg>=0?'+':'')+fmtINR(m.avg);
+  const cats={};
+  Object.keys(state.moneyHistory).forEach(d=>{
+    if(d.slice(0,7)!==mk) return;
+    (state.moneyHistory[d]||[]).forEach(e=>{
+      const c=e.cat||'📌 Other';
+      if(!cats[c]) cats[c]={earned:0,spent:0};
+      cats[c].earned+=+e.earned||0; cats[c].spent+=+e.spent||0;
+    });
+  });
+  const catRows=Object.entries(cats).sort((a,b)=>(b[1].spent+b[1].earned)-(a[1].spent+a[1].earned));
+  document.getElementById('catSummary').innerHTML=catRows.length?catRows.map(([c,v])=>
+    `<div class="entry"><span class="n" style="flex:1.4"><b>${esc(c)}</b></span>
+     <span class="e">+${fmtINR(v.earned)} aaya</span><span class="s">-${fmtINR(v.spent)} gaya</span></div>`).join('')
+    : '<div class="muted" style="font-size:.82rem;font-weight:600;text-align:center;padding:8px">Abhi koi entry nahi hai.</div>';
+
+  renderDailyChart(mk); renderMonthChart();
+  // last 7 days money, read-only; click opens locked day detail
+  const hist=document.getElementById('moneyHistory7');
+  let hh='';
+  for(let i=1;i<=7;i++){
+    const dd=istNow(); dd.setDate(dd.getDate()-i);
+    const key=dd.getFullYear()+'-'+pad(dd.getMonth()+1)+'-'+pad(dd.getDate());
+    const m=dayMoney(key);
+    hh+=`<div class="entry" data-histdate="${key}" style="cursor:pointer" title="Locked din dekho">
+      <span class="n" style="flex:1.4">🔒 ${dateLabel(key)}</span>
+      <span class="e">+${fmtINR(m.earned)}</span>
+      <span class="s">-${fmtINR(m.spent)}</span>
+      <span class="net ${m.net>=0?'pos':'neg'}">${m.net>=0?'+':''}${fmtINR(m.net)}</span>
+    </div>`;
+  }
+  hist.innerHTML=hh;
+  hist.querySelectorAll('[data-histdate]').forEach(el=>el.addEventListener('click',()=>{
+    openDay(el.dataset.histdate,'🔒 LOCKED — Ye din beet gaya, ab edit nahi hoga.');
+  }));
+}
+
+function renderDailyChart(mk){
+  const box=document.getElementById('dailyChart');
+  const n=daysInMonth(mk);
+  const today=todayKey();
+  let max=0; const days=[];
+  for(let d=1;d<=n;d++){ const key=mk+'-'+pad(d); const m=dayMoney(key); days.push({d,m}); if(m.earned>max)max=m.earned; if(m.spent>max)max=m.spent; }
+  max=max||1;
+  let html='';
+  days.forEach(({d,m})=>{
+    const key=mk+'-'+pad(d);
+    const isToday=key===today;
+    const eh=Math.max(2,m.earned/max*100), sh=Math.max(2,m.spent/max*100);
+    html+=`<div class="col ${isToday?'today':''}" data-day="${d}">
+      <div class="tip"><b>+${fmtINR(m.earned)}</b> <i>-${fmtINR(m.spent)}</i><br>Net: <b>${(m.net>=0?'+':'')}${fmtINR(m.net)}</b></div>
+      <div class="bars">
+        <div class="b e" style="height:${eh}%"></div>
+        <div class="b s" style="height:${sh}%"></div>
+      </div>
+      <div class="x">${d}</div>
+    </div>`;
+  });
+  box.innerHTML=html;
+  box.querySelectorAll('.col').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('tap')));
+}
+
+function renderMonthChart(){
+  const box=document.getElementById('monthChart');
+  const live=state.currentMonthKey;
+  const months = Object.keys(state.archivedMonths).sort();
+  if(!months.includes(live)) months.push(live);
+  let max=1;
+  const data = months.map(mk=>{
+    let net = (mk===live)? monthMoney(mk).net : state.archivedMonths[mk].net;
+    if(Math.abs(net)>max) max=Math.abs(net);
+    return {mk,net};
+  });
+  let html='';
+  data.forEach(({mk,net})=>{
+    const h=Math.max(3, Math.abs(net)/max*100);
+    const cls= net>=0?'pos':'neg';
+    html+=`<div class="col">
+      <div class="v ${net>=0?'pos':'neg'}">${net>=0?'+':''}${Math.round(net).toLocaleString('en-IN')}</div>
+      <div class="bars"><div class="b ${cls}" style="height:${h}%"></div></div>
+      <div class="x">${monthLabel(mk)}</div>
+    </div>`;
+  });
+  box.innerHTML=html;
+}
+
+function renderCalendar(){
+  document.getElementById('calMonthLabel').textContent = monthLabel(calMk);
+  const box=document.getElementById('calGrid');
+  const first = new Date(Number(calMk.split('-')[0]), Number(calMk.split('-')[1])-1, 1).getDay();
+  const n=daysInMonth(calMk);
+  const today=todayKey();
+  const dows=['Su','Mo','Tu','We','Th','Fr','Sa'];
+  let html = dows.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<first;i++) html+=`<div class="d empty"></div>`;
+  for(let d=1;d<=n;d++){
+    const key=calMk+'-'+pad(d);
+    const pct=dayPct(key);
+    const m=dayMoney(key);
+    let dot='n', cls='';
+    const hasHist=!!(state.taskHistory[key]||state.snapshots[key]);
+    if(hasHist){ dot = pct>=80?'g': pct>=50?'y':'r'; }
+    const hasMoney=(m.earned>0||m.spent>0);
+    const locked = key!==today;
+    html+=`<div class="d ${key===today?'today':''}${locked?' locked':''}" data-date="${key}">
+      <div class="dt">${d}</div>
+      <div class="dc">${hasHist? pct+'%' : '—'}</div>
+      ${hasMoney?`<div class="dm ${m.net>=0?'pos':'neg'}">${(m.net>=0?'+':'')}${Math.round(m.net).toLocaleString('en-IN')}</div>`:`<div class="dm zero">—</div>`}
+      <span class="st ${dot}"></span>
+    </div>`;
+  }
+  box.innerHTML=html;
+  box.querySelectorAll('.d[data-date]').forEach(c=>{
+    c.addEventListener('click',()=>{
+      const key = c.dataset.date;
+      if(key===today){ openDay(key); return; }
+      const lockedMsg = isPast(key)?'🔒 LOCKED — Ye din beet gaya, ab edit nahi hoga.':'🔒 LOCKED — Ye din abhi aaya nahi. Pehle aaj jeeto.';
+      openDay(key, lockedMsg);
+    });
+  });
+}
+
+/* ---------- DAY DETAIL MODAL (READ-ONLY for past/future) ---------- */
+function openDay(date, lockedMsg){
+  const pct=dayPct(date);
+  const m=dayMoney(date);
+  const locked = date!==todayKey();
+  let html = `<h3 style="margin-bottom:10px">${locked?'🔒 ':'📅 '}${dateLabel(date)}</h3>`;
+  if(locked){
+    html += `<div class="lock-badge">${lockedMsg}</div><div class="strict-msg" style="margin-top:6px">🔒 No cheating. Kal ka kaam kal karna tha. Aaj par focus karo.</div>`;
+  }
+  html += `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0">
+      <div class="ms green" style="padding:10px"><div class="l">Kamaya</div><div class="v" style="font-size:1rem">${fmtINR(m.earned)}</div></div>
+      <div class="ms red" style="padding:10px"><div class="l">Kharch</div><div class="v" style="font-size:1rem">${fmtINR(m.spent)}</div></div>
+      <div class="ms cyan" style="padding:10px"><div class="l">Net</div><div class="v" style="font-size:1rem">${(m.net>=0?'+':'')}${fmtINR(m.net)}</div></div>
+    </div>
+    <div class="field" style="margin:10px 0">
+      <label>Tasks: ${dayDoneCount(date)}/${dayTasks(date).length} (${pct}%)</label>
+      <div class="bar" style="height:12px"><div class="fill" style="width:${pct}%;background:${pct>=80?'var(--green)':pct>=50?'var(--yellow)':'var(--red)'};animation:none"></div></div>
+    </div>
+    <div style="font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px">Routine checklist</div>`;
+
+  dayTasks(date).forEach(t=>{
+    const done=taskDone(date,t.id);
+    const late = date===todayKey() && isTaskLate(t);
+    html+=`<div class="task ${done?'done':''}${late?' late':''}${locked?' locked':''}" style="--tc:${t.color};margin-bottom:8px;padding:9px 11px">
+      <div class="ic" style="font-size:1.1rem;width:30px;height:30px">${esc(t.icon)}</div>
+      <div class="meta"><div class="name" style="font-size:.88rem">${esc(t.name)}</div><div class="time">${esc(t.time)}</div></div>
+      <div class="check ${locked?'locked':''}" data-toggle-task="${date}|${t.id}" ${locked?'title="Locked"':''} style="width:26px;height:26px">${checkSvg()}</div>
+    </div>`;
+  });
+
+  html+=`<div style="font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px">Money entries</div>`;
+  const ents=moneyEntries(date);
+  if(!ents.length) html+=`<div class="muted" style="font-size:.82rem;font-weight:600">${locked?'🔒 Locked.':'Koi money entry nahi.'}</div>`;
+  else html+= ents.map(e=>entryHtml(e,'')).join('');
+
+  openModal(html);
+  if(locked){
+    document.querySelectorAll('[data-toggle-task]').forEach(el=>{
+      el.addEventListener('click',()=>toast('🔒 No cheating. Kal ka kaam kal karna tha. Aaj par focus karo.'));
+    });
+  }
+  if(!locked){
+    document.querySelectorAll('[data-toggle-task]').forEach(el=>{
+      el.addEventListener('click',()=>{
+        const [d,id]=el.dataset.toggleTask.split('|');
+        setTaskDone(d,id,!taskDone(d,id));
+        openDay(d); render();
+      });
+    });
+  }
+}
+
+/* ---------- TASK EDIT / ADD / DELETE MODALS ---------- */
+function openModal(htmlContent){
+  document.getElementById('modalBody').innerHTML = htmlContent;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+
+function fmt12(hhmm){
+  if(!hhmm) return '';
+  let [h,m]=hhmm.split(':').map(Number);
+  const ap=h>=12?'PM':'AM'; h=h%12||12;
+  return h+':'+pad(m)+' '+ap;
+}
+function pickerTime(startId,endId){
+  const a=document.getElementById(startId).value, b=document.getElementById(endId).value;
+  if(!a && !b) return 'Anytime';
+  if(a && b && a!==b) return fmt12(a)+' – '+fmt12(b);
+  return fmt12(a||b);
+}
+function to24(str){
+  const parts=[...String(str).matchAll(/(\d{1,2}):(\d{2})\s*(AM|PM)?/gi)];
+  if(!parts.length) return ['',''];
+  const conv=(pt,fallbackAp)=>{
+    let ap=pt[3]||fallbackAp; let mins=toMinutes(pt[1],pt[2],ap);
+    return pad(Math.floor(mins/60))+':'+pad(mins%60);
+  };
+  const lastAp=parts[parts.length-1][3];
+  let start=conv(parts[0],lastAp);
+  if(parts.length>1 && !parts[0][3]){
+    const endM=toMinutes(parts[parts.length-1][1],parts[parts.length-1][2],lastAp);
+    let startM=toMinutes(parts[0][1],parts[0][2],lastAp);
+    if(startM>=endM){ startM-=720; start=pad(Math.floor(startM/60))+':'+pad(startM%60); }
+  }
+  const end=parts.length>1?conv(parts[parts.length-1],lastAp):'';
+  return [start,end];
+}
+function timePickerHtml(prefix,start,end){
+  return `<div class="grid2" style="margin-top:10px">
+    <div class="field"><label>Start Time</label><input class="inp" id="${prefix}Start" type="time" value="${start}"></div>
+    <div class="field"><label>End Time (optional)</label><input class="inp" id="${prefix}End" type="time" value="${end}"></div>
+  </div>`;
+}
+function openAddTaskModal(){
+  const html = `<h3>➕ Add New Task</h3>
+    <div class="field" style="margin-top:10px">
+      <label>Task Name</label>
+      <input class="inp" id="newTaskName" type="text" placeholder="e.g. Gym workout / Coding">
+    </div>
+${timePickerHtml('newTask','','')}
+    <div class="field" style="margin-top:10px"><label>Points (mushkil task = zyada)</label>
+      <select class="inp" id="newTaskPoints"><option value="1">⭐ 1 point — aasan</option><option value="2">⭐⭐ 2 points — medium</option><option value="3">⭐⭐⭐ 3 points — mushkil / kaam</option></select>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="field">
+        <label>Emoji Icon</label>
+        <input class="inp" id="newTaskIcon" type="text" value="🎯" maxlength="4">
+      </div>
+      <div class="field">
+        <label>Colour</label>
+        <input class="inp" id="newTaskColor" type="color" value="#8b5cf6" style="height:46px;padding:4px">
+      </div>
+    </div>
+    <div class="btnrow" style="margin-top:16px">
+      <button class="btn green" id="confirmAddTask" style="flex:1">Save Task</button>
+      <button class="btn ghost" id="cancelModal" style="flex:1">Cancel</button>
+    </div>`;
+  openModal(html);
+  document.getElementById('confirmAddTask').onclick = ()=>{
+    const name = document.getElementById('newTaskName').value.trim();
+    const time = pickerTime('newTaskStart','newTaskEnd');
+    const icon = document.getElementById('newTaskIcon').value.trim() || '📌';
+    const color = document.getElementById('newTaskColor').value || '#8b5cf6';
+    if(!name){ toast('⚠️ Task ka naam zaroori hai'); return; }
+    state.tasks.push({ id:'t'+Date.now(), name, time, icon, color, points:+document.getElementById('newTaskPoints').value||1 });
+    sortTasks(); syncTodaySnapshot(); save(); closeModal(); render(); toast('✅ Task add ho gaya');
+  };
+  document.getElementById('cancelModal').onclick = closeModal;
+}
+
+function openEditTaskModal(id){
+  const t = state.tasks.find(x=>x.id===id);
+  if(!t) return;
+  const html = `<h3>✏️ Edit Task</h3>
+    <div class="field" style="margin-top:10px">
+      <label>Task Name</label>
+      <input class="inp" id="editTaskName" type="text" value="${esc(t.name)}">
+    </div>
+${timePickerHtml('editTask',...to24(t.time))}
+    <div class="field" style="margin-top:10px"><label>Points (mushkil task = zyada)</label>
+      <select class="inp" id="editTaskPoints">
+        <option value="1" ${taskPoints(t)===1?'selected':''}>⭐ 1 point — aasan</option>
+        <option value="2" ${taskPoints(t)===2?'selected':''}>⭐⭐ 2 points — medium</option>
+        <option value="3" ${taskPoints(t)===3?'selected':''}>⭐⭐⭐ 3 points — mushkil / kaam</option>
+      </select>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="field">
+        <label>Emoji Icon</label>
+        <input class="inp" id="editTaskIcon" type="text" value="${esc(t.icon)}" maxlength="4">
+      </div>
+      <div class="field">
+        <label>Colour</label>
+        <input class="inp" id="editTaskColor" type="color" value="${t.color||'#8b5cf6'}" style="height:46px;padding:4px">
+      </div>
+    </div>
+    <div class="btnrow" style="margin-top:16px">
+      <button class="btn green" id="confirmEditTask" style="flex:1">Save Changes</button>
+      <button class="btn ghost" id="cancelModal" style="flex:1">Cancel</button>
+    </div>`;
+  openModal(html);
+  document.getElementById('confirmEditTask').onclick = ()=>{
+    const name = document.getElementById('editTaskName').value.trim();
+    const time = pickerTime('editTaskStart','editTaskEnd');
+    const icon = document.getElementById('editTaskIcon').value.trim() || '📌';
+    const color = document.getElementById('editTaskColor').value || '#8b5cf6';
+    if(!name){ toast('⚠️ Task ka naam zaroori hai'); return; }
+    t.name = name; t.time = time; t.icon = icon; t.color = color; t.points = +document.getElementById('editTaskPoints').value||1;
+    sortTasks(); syncTodaySnapshot(); save(); closeModal(); render(); toast('✅ Task update ho gaya');
+  };
+  document.getElementById('cancelModal').onclick = closeModal;
+}
+
+let undoAction=null, undoTimer=null;
+function showUndo(msg, fn){
+  undoAction=fn;
+  document.getElementById('undoTxt').textContent=msg;
+  document.getElementById('undoBar').classList.add('show');
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(()=>{ document.getElementById('undoBar').classList.remove('show'); undoAction=null; },6000);
+}
+function confirmDeleteTask(id){
+  const idx=state.tasks.findIndex(x=>x.id===id);
+  if(idx<0) return;
+  const t=state.tasks[idx];
+  const wasDone=taskDone(todayKey(),id);
+  state.tasks.splice(idx,1);
+  syncTodaySnapshot(); save(); render();
+  showUndo(`🗑️ "${t.name}" delete ho gaya`, ()=>{
+    state.tasks.splice(Math.min(idx,state.tasks.length),0,t);
+    if(wasDone){ if(!state.taskHistory[todayKey()]) state.taskHistory[todayKey()]={}; state.taskHistory[todayKey()][id]=true; }
+    sortTasks(); syncTodaySnapshot(); save(); render(); toast('↩️ Task wapas aa gaya');
+  });
+}
+
+/* =========================================================
+   EVENT BINDINGS
+   ========================================================= */
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+// task list click router
+document.getElementById('taskList').addEventListener('click', e=>{
+  const check=e.target.closest('[data-check]');
+  if(check){
+    const id=check.dataset.check;
+    if(check.closest('.locked')){ toast('🔒 Locked — sirf aaj editable hai.'); return; }
+    setTaskDone(todayKey(), id, !taskDone(todayKey(), id));
+    render();
+    maybeMotiv();
+    return;
+  }
+  const editBtn=e.target.closest('[data-editid]');
+  if(editBtn){
+    if(!editMode){ toast('✏️ Pehle Edit Routine ON karein'); return; }
+    openEditTaskModal(editBtn.dataset.editid);
+    return;
+  }
+  const delBtn=e.target.closest('[data-delid]');
+  if(delBtn){
+    if(!editMode){ toast('✏️ Pehle Edit Routine ON karein'); return; }
+    confirmDeleteTask(delBtn.dataset.delid);
+    return;
+  }
+  const row=e.target.closest('.task[data-id]');
+  if(row && !editMode){
+    const id=row.dataset.id;
+    setTaskDone(todayKey(), id, !taskDone(todayKey(), id));
+    render(); maybeMotiv();
+  }
+});
+document.getElementById('undoBtn').addEventListener('click',()=>{
+  document.getElementById('undoBar').classList.remove('show');
+  if(undoAction){ const fn=undoAction; undoAction=null; fn(); }
+});
+
+// Edit Routine / Done Editing
+document.getElementById('btnEditRoutine').addEventListener('click', ()=>{
+  editMode = !editMode;
+  render();
+  maybeMotiv();
+});
+document.getElementById('btnDoneEditing').addEventListener('click', ()=>{
+  editMode = false;
+  render();
+  maybeMotiv();
+});
+
+// Add Task button works always
+document.getElementById('btnAddTask').addEventListener('click', openAddTaskModal);
+
+// money save (today only)
+document.getElementById('btnSaveMoney').addEventListener('click', ()=>{
+  const date=todayKey();
+  if(isPast(date)||isFuture(date)){ toast('🔒 Locked — sirf aaj editable hai.'); return; }
+  const earn=parseFloat(document.getElementById('inEarn').value)||0;
+  const spent=parseFloat(document.getElementById('inSpent').value)||0;
+  const note=document.getElementById('inNote').value.trim();
+  if(earn<0 || spent<0 || !isFinite(earn) || !isFinite(spent)){ toast('⚠️ Amount negative nahi ho sakta'); return; }
+  if(earn<=0 && spent<=0){ toast('⚠️ Kuch amount daalo (earn ya spend)'); return; }
+  if(!state.moneyHistory[date]) state.moneyHistory[date]=[];
+  state.moneyHistory[date].push({id:'e'+Date.now(), earned:earn, spent:spent, note:note, cat:document.getElementById('inCat').value});
+  save();
+  document.getElementById('inEarn').value=''; document.getElementById('inSpent').value=''; document.getElementById('inNote').value='';
+  render(); maybeMotiv(); toast('✅ Entry save ho gayi');
+});
+
+function openEditMoneyModal(id){
+  const date=todayKey();
+  const entry=(state.moneyHistory[date]||[]).find(x=>x.id===id);
+  if(!entry) return;
+  openModal(`<h3>✏️ Edit Money Entry</h3>
+    <div class="grid2" style="margin-top:10px">
+      <div class="field"><label>Kamaya (₹)</label><input class="inp" id="editEarn" type="number" min="0" value="${entry.earned||0}"></div>
+      <div class="field"><label>Kharch (₹)</label><input class="inp" id="editSpent" type="number" min="0" value="${entry.spent||0}"></div>
+    </div>
+    <div class="field" style="margin-top:10px"><label>Note</label><input class="inp" id="editNote" type="text" value="${esc(entry.note||'')}"></div>
+    <div class="btnrow" style="margin-top:16px">
+      <button class="btn green" id="confirmEditMoney" style="flex:1">Save Changes</button>
+      <button class="btn ghost" id="cancelModal" style="flex:1">Cancel</button>
+    </div>`);
+  document.getElementById('confirmEditMoney').onclick=()=>{
+    const earn=parseFloat(document.getElementById('editEarn').value)||0;
+    const spent=parseFloat(document.getElementById('editSpent').value)||0;
+    if(earn<0||spent<0||!isFinite(earn)||!isFinite(spent)){ toast('⚠️ Amount negative nahi ho sakta'); return; }
+    if(earn<=0&&spent<=0){ toast('⚠️ Kuch amount daalo'); return; }
+    entry.earned=earn; entry.spent=spent;
+    entry.note=document.getElementById('editNote').value.trim();
+    save(); closeModal(); render(); toast('✅ Entry update ho gayi');
+  };
+  document.getElementById('cancelModal').onclick=closeModal;
+}
+document.getElementById('todayEntries').addEventListener('click', e=>{
+  const ed=e.target.closest('.editEntry');
+  if(ed){ openEditMoneyModal(ed.dataset.id); return; }
+  const d=e.target.closest('.delEntry');
+  if(d){
+    if(d.closest('.locked')){ toast('🔒 Locked — sirf aaj editable hai.'); return; }
+    const date=todayKey();
+    const idx=(state.moneyHistory[date]||[]).findIndex(x=>x.id===d.dataset.id);
+    if(idx<0) return;
+    const [entry]=state.moneyHistory[date].splice(idx,1);
+    if(!state.moneyHistory[date].length) delete state.moneyHistory[date];
+    save(); render();
+    showUndo('🗑️ Money entry delete ho gayi', ()=>{
+      if(!state.moneyHistory[date]) state.moneyHistory[date]=[];
+      state.moneyHistory[date].splice(Math.min(idx,state.moneyHistory[date].length),0,entry);
+      save(); render(); toast('↩️ Entry wapas aa gayi');
+    });
+  }
+});
+
+function renderBackupBanner(){
+  const now=istNow();
+  const due=now.getDay()===0 && (Date.now()-(state.lastBackupExport||0) > 6*24*3600*1000);
+  document.getElementById('backupBanner').classList.toggle('hidden', !due);
+}
+// export/import
+document.getElementById('btnExport').addEventListener('click', ()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='daily-os-backup-'+todayKey()+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  state.lastBackupExport=Date.now(); save(); renderBackupBanner(); toast('📥 Data export ho gaya');
+});
+document.getElementById('btnBackupNow').addEventListener('click',()=>document.getElementById('btnExport').click());
+document.getElementById('btnImport').addEventListener('click', ()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const raw=JSON.parse(r.result);
+      if(!raw || ![1,3].includes(raw.version) || !Array.isArray(raw.tasks)) throw 0;
+      const incoming=normalizeState(raw);
+      if(!incoming) throw 0;
+      const today=todayKey();
+      let conflict=false;
+      Object.keys(incoming.taskHistory).forEach(d=>{
+        if(d<today && state.taskHistory[d] && JSON.stringify(state.taskHistory[d])!==JSON.stringify(incoming.taskHistory[d])) conflict=true;
+      });
+      const fresh=!Object.keys(state.taskHistory).length && !Object.keys(state.moneyHistory).length;
+      if(fresh && incoming.tasks.length) state.tasks=incoming.tasks;
+      else incoming.tasks.forEach(t=>{ if(!state.tasks.some(x=>x.id===t.id)) state.tasks.push(t); });
+      sortTasks();
+      mergeMissing(state, incoming); // locked existing history always wins
+      rolloverMonth(state);
+      syncTodaySnapshot(); save(); render();
+      toast(conflict ? '🔒 Locked history import se nahi badlegi. Baaki data merge ho gaya.' : '📤 Data import/merge ho gaya');
+    }catch(_){ toast('❌ Invalid backup file'); }
+  };
+  r.readAsText(f); e.target.value='';
+});
+
+// monthly reset — preserves history, does NOT unlock past
+document.getElementById('btnReset').addEventListener('click', ()=>{
+  if(!confirm('Pakka reset karna hai?\n\nIs month ka money data archive hoga aur naya month shuru hoga.\nDiscipline history + purana data kabhi delete NAHI hoga.\nPast days locked rahenge.')) return;
+  const mk=state.currentMonthKey;
+  const m=monthMoney(mk);
+  state.archivedMonths[mk]={earned:m.earned, spent:m.spent, net:m.net, archivedAt:new Date().toISOString()};
+  rolloverMonth(state); // only advances if real month has moved on; never into future
+  save(); render(); toast('🔄 Month reset! Nayi shuruaat. History safe hai.');
+});
+
+// hard reset: 10 clicks = today reset, 30 clicks = full app reset
+let resetClicks=0, resetTimer=null;
+function resetDay(){
+  const d=todayKey();
+  delete state.taskHistory[d];
+  delete state.moneyHistory[d];
+  delete state.pledged[d];
+  delete state.urgeHistory[d]; if(state.missions) delete state.missions[d];
+  clearInterval(urgeTimerInt);
+  document.getElementById('urgeBtn').textContent='😤 Urge aaya!';
+  lastConfettiKey=null;
+  syncTodaySnapshot(); save(); render();
+  toast('🔄 Aaj ka din reset ho gaya. Fresh start!');
+}
+function resetApp(){
+  localStorage.removeItem(KEY);
+  localStorage.removeItem('bur_daily_os_v1');
+  state=defaultState();
+  editMode=false; lastConfettiKey=null;
+  calMk=monthKeyOf(todayKey());
+  syncTodaySnapshot(); save(); render();
+  showPledge();
+  toast('⚠️ Pura app reset ho gaya. Nayi shuruaat!');
+}
+document.getElementById('btnHardReset').addEventListener('click',()=>{
+  resetClicks++;
+  const btn=document.getElementById('btnHardReset');
+  clearTimeout(resetTimer);
+  resetTimer=setTimeout(()=>{ resetClicks=0; btn.textContent='⚠️ Reset (10× din / 30× pura app)'; },6000);
+  if(resetClicks===10){
+    resetDay();
+    btn.textContent='⚠️ Din reset! Pura app: aur 20 click (10/30)';
+    return;
+  }
+  if(resetClicks>=30){
+    resetClicks=0;
+    btn.textContent='⚠️ Reset (10× din / 30× pura app)';
+    resetApp();
+    return;
+  }
+  if(resetClicks>10) btn.textContent=`⚠️ Pura app reset: ${resetClicks}/30 click`;
+  else btn.textContent=`⚠️ Din reset: ${resetClicks}/10 click`;
+});
+
+let urgeTimerInt=null;
+document.getElementById('urgeBtn').addEventListener('click',()=>{
+  const d=todayKey();
+  state.urgeHistory[d]=(state.urgeHistory[d]||0)+1;
+  state.lastPopup=0; save(); renderNow(); maybeMotiv();
+  const btn=document.getElementById('urgeBtn');
+  let left=120;
+  clearInterval(urgeTimerInt);
+  btn.textContent='⏳ 2:00 — ruk, saans le';
+  urgeTimerInt=setInterval(()=>{
+    left--;
+    if(left<=0){ clearInterval(urgeTimerInt); btn.textContent='😤 Urge aaya!';
+      toast('💪 Urge haar gaya, tu jeet gaya! Kaam par wapas.'); return; }
+    btn.textContent='⏳ '+Math.floor(left/60)+':'+pad(left%60)+' — ruk, saans le';
+  },1000);
+});
+document.getElementById('btnSetGoal').addEventListener('click',()=>{
+  const v=parseFloat(document.getElementById('goalInput').value)||0;
+  if(v<0){ toast('⚠️ Goal negative nahi ho sakta'); return; }
+  state.moneyGoal=v; save(); renderGoal();
+  toast(v? '🎯 Goal set: '+fmtINR(v)+' is month' : 'Goal hata diya');
+});
+document.getElementById('btnWeeklyShow').addEventListener('click',()=>{
+  openModal('<h3>📋 Weekly Report (pichle 7 din)</h3><div class="reportgrid">'+weeklyHtml(weeklyReportData())+'</div>');
+});
+
+document.getElementById('entrySearch').addEventListener('input',renderMoney);
+
+document.getElementById('btnNight').addEventListener('click',()=>{
+  const d=todayKey(), pct=dayPct(d), m=dayMoney(d), dp=dayPoints(d);
+  const grade=pct>=100?'S 🏆 Perfect':pct>=80?'A 🔥 Zabardast':pct>=50?'B 💪 Theek-thaak':'C 😤 Kal badla lena hai';
+  const missed=state.tasks.filter(t=>!taskDone(d,t.id)).map(t=>t.icon+' '+t.name);
+  openModal(`<h3>🌙 Din ka Review — ${dateLabel(d)}</h3>
+    <div class="reportgrid">
+      <div class="ms"><div class="l">Grade</div><div class="v">${grade}</div></div>
+      <div class="ms"><div class="l">Discipline</div><div class="v">${pct}% (${dp.done}/${dp.total} ⭐)</div></div>
+      <div class="ms"><div class="l">Kamaya / Kharch</div><div class="v" style="font-size:.95rem">+${fmtINR(m.earned)} / -${fmtINR(m.spent)}</div></div>
+      <div class="ms"><div class="l">Net</div><div class="v">${m.net>=0?'+':''}${fmtINR(m.net)}</div></div>
+      <div class="ms"><div class="l">Urge haraya</div><div class="v">${state.urgeHistory[d]||0} baar 💪</div></div>
+      <div class="ms"><div class="l">Streak</div><div class="v">${currentStreak()} din 🔥</div></div>
+    </div>
+    <p style="margin-top:14px;font-weight:700">${missed.length? '❌ Reh gaya: '+missed.map(esc).join(', ') : '✅ Sab task pure! Old self haar gaya.'}</p>
+    <p style="font-weight:900;color:#fbbf24">🌅 Kal ka pehla kaam: 5 baje uthna. Phone side me rakh ke so jao.</p>`);
+});
+
+function renderMission(){
+  const m=(state.missions||{})[todayKey()]||'';
+  document.getElementById('missionTxt').textContent=m?('🎯 '+m):'';
+  const inp=document.getElementById('missionInp');
+  if(document.activeElement!==inp) inp.value=m;
+}
+document.getElementById('btnMission').addEventListener('click',()=>{
+  const v=document.getElementById('missionInp').value.trim();
+  state.missions=state.missions||{};
+  if(v) state.missions[todayKey()]=v; else delete state.missions[todayKey()];
+  save(); renderMission();
+  toast(v?'🎯 Mission set! Ab pura karke dikhao.':'Mission hata diya.');
+});
+
+// calendar nav (single binding each)
+document.getElementById('calPrev').addEventListener('click',()=>{ calMk=addMonth(calMk,-1); renderCalendar(); });
+document.getElementById('calNext').addEventListener('click',()=>{ calMk=addMonth(calMk,1); renderCalendar(); });
+document.getElementById('calToday').addEventListener('click',()=>{ calMk=monthKeyOf(todayKey()); renderCalendar(); });
+
+// tabs
+document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabbtn').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tabpane').forEach(p=>p.classList.add('hidden'));
+  b.classList.add('active');
+  document.getElementById('tab-'+b.dataset.tab).classList.remove('hidden');
+  if(b.dataset.tab==='daily'){ renderDailyChart(state.currentMonthKey); maybeMotiv(); }
+  if(b.dataset.tab==='monthly'){ renderMonthChart(); maybeMotiv(); }
+}));
+
+// modal close
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
+
+// motivation popup tap to close
+document.getElementById('motivPopup').addEventListener('click', ()=>{
+  document.getElementById('motivPopup').classList.remove('show');
+});
+
+// pledge modal
+function lifetimePoints(){
+  let total=0;
+  Object.keys(state.taskHistory).forEach(d=>{ total+=dayPoints(d).done; });
+  return total;
+}
+function levelInfo(){
+  const pts=lifetimePoints();
+  const levels=[[0,'Level 1 — Shuruaat 🌱'],[100,'Level 2 — Discipline Mode 🔥'],[300,'Level 3 — Focus Warrior ⚔️'],
+    [600,'Level 4 — Beast Mode 🦁'],[1000,'Level 5 — Unrecognizable 👑'],[2000,'Level 6 — Legend 🏆']];
+  let cur=levels[0],next=null;
+  levels.forEach((l,i)=>{ if(pts>=l[0]){cur=l;next=levels[i+1]||null;} });
+  return {pts,label:cur[1],nextAt:next?next[0]:null};
+}
+function showPledge(){
+  document.getElementById('pledgeDate').textContent=dateLabel(todayKey());
+  document.getElementById('pledgeTasks').textContent=state.tasks.length;
+  document.getElementById('pledgePoints').textContent=dayPoints(todayKey()).total+' ⭐';
+  document.getElementById('pledgeStreak').textContent=currentStreak()+' din 🔥';
+  const lv=levelInfo();
+  document.getElementById('pledgeLevel').textContent='👑 '+lv.label+' • '+lv.pts+' points'
+    +(lv.nextAt? ' • agla level '+lv.nextAt+' par' : ' • sabse upar!');
+  document.getElementById('pledgeModal').classList.add('open');
+}
+function pledgeDone(){
+  state.pledged[todayKey()] = true;
+  save();
+  document.getElementById('pledgeModal').classList.remove('open');
+  render();
+  maybeMotiv();
+}
+document.getElementById('btnPledge').addEventListener('click', pledgeDone);
+
+// esc closes modal
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeModal(); document.getElementById('motivPopup').classList.remove('show'); }
+});
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function animateNum(el, target){
+  const start = parseInt(el.textContent.replace(/[^\d-]/g,''))||0;
+  const dur=600, t0=performance.now();
+  function step(t){
+    const p=Math.min(1,(t-t0)/dur);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=Math.round(start+(target-start)*eased);
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function confetti(){
+  const box=document.getElementById('confetti');
+  const colors=['#8b5cf6','#ec4899','#ff9f43','#22d3ee','#22c55e','#fbbf24'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='cf';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    c.style.animationDelay=(Math.random()*0.5)+'s';
+    c.style.transform='rotate('+Math.random()*360+'deg)';
+    c.style.width=(6+Math.random()*8)+'px';
+    c.style.height=(8+Math.random()*10)+'px';
+    box.appendChild(c);
+    setTimeout(()=>c.remove(), 4500);
+  }
+}
+
+// midnight rollover + lock check
+let lastDay=todayKey();
+let lastMinute=istNow().getMinutes();
+setInterval(()=>{
+  const d=todayKey();
+  if(d!==lastDay){
+    lastDay=d; lastConfettiKey=null;
+    rolloverMonth(state); calMk=monthKeyOf(d);
+    syncTodaySnapshot(); save(); render();
+    if(!state.pledged[d]) showPledge();
+    return;
+  }
+  // every second: ONLY countdown text
+  const now=istNow();
+  const tomorrow=new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+  const diff=tomorrow-now;
+  const hh=Math.floor(diff/3600000).toString().padStart(2,'0');
+  const mm=Math.floor((diff%3600000)/60000).toString().padStart(2,'0');
+  const ss=Math.floor((diff%60000)/1000).toString().padStart(2,'0');
+  document.getElementById('countdownChip').classList.remove('hidden');
+  document.getElementById('countdownTxt').textContent=`${hh}:${mm}:${ss}`;
+    renderFlipClock();
+  // once per minute: late badges + coach warning
+  if(now.getMinutes()!==lastMinute){
+    lastMinute=now.getMinutes();
+    renderRingAndTasks(); renderCoach(); renderNow();
+    if(now.getMinutes()%4===0) document.getElementById('headlineLine').textContent=randomMotivLine();
+  }
+}, 1000);
+
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden && todayKey()!==lastDay){
+    lastDay=todayKey(); lastConfettiKey=null;
+    rolloverMonth(state); calMk=monthKeyOf(lastDay);
+    syncTodaySnapshot(); save(); render();
+    if(!state.pledged[lastDay]) showPledge();
+  }
+});
+
+// motivation popup ONLY on user click, max once per 5 minutes
+document.addEventListener('click', e=>{
+  if(e.target.closest('#motivPopup') || e.target.closest('#pledgeModal')) return;
+  maybeMotiv();
+});
+
+// init: entry screen har baar app khulne par
+setTimeout(()=>{
+  showPledge();
+  syncTodaySnapshot(); save();
+  render();
+}, 300);
+</script>
+</body>
+</html>

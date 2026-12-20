@@ -1,0 +1,38 @@
+{
+  "name": "daily-routine",
+  "version": "1.0.0",
+  "description": "Daily Routine \u2014 discipline and money tracker. Created by Dirghayu.",
+  "main": "main.js",
+  "author": "Dirghayu",
+  "scripts": {
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.dirghayu.dailyroutine",
+    "productName": "Daily Routine",
+    "files": [
+      "main.js",
+      "index.html",
+      "icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Daily-Routine-Setup.exe",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Daily Routine"
+    }
+  },
+  "keywords": [],
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
