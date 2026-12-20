@@ -1,5 +1,8 @@
 # Daily Routine
 
+
+![Daily Routine preview](preview.svg)
+
 **Created by Dirghayu**
 
 > BECOME UNRECOGNIZABLE TO YOUR OLD SELF
